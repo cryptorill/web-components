@@ -21,15 +21,51 @@ Additional rules:
 - Pre-release versions use Changesets pre mode, for example `2.0.0-next.0`; they are published under the `next` dist-tag and are not installed by default.
 - `0.x` versions are not used for this package. After `1.0.0` a breaking change means `2.0.0`.
 
+## Automated bumping (Conventional Commits)
+
+The bump is decided deterministically in CI, without AI. The `version-bump` job in
+[`ci.yml`](../.github/workflows/ci.yml) reads the pull request title and every commit
+between the merge base and the head, then maps them to a SemVer bump:
+
+| Commit type / marker                                   | Bump    |
+| ------------------------------------------------------ | ------- |
+| `feat:`                                                | `minor` |
+| `fix:`, `perf:`, `refactor:`, `revert:`                | `patch` |
+| `docs:`, `build:`                                      | `patch` |
+| `ci:`, `chore:`, `test:`, `style:`                     | none    |
+| `!` after the type/scope, or `BREAKING CHANGE:` footer | `major` |
+
+Rules applied by [`scripts/auto-changeset.mjs`](../scripts/auto-changeset.mjs):
+
+1. The highest bump across all commits in the pull request wins.
+2. A `!` in the header or a `BREAKING CHANGE:` / `BREAKING-CHANGE:` footer always forces `major`.
+3. If no commit implies a release but files under `src/` changed (excluding `*.spec.ts`, `*.test.ts`, `*.e2e.ts`), the bump falls back to `patch`.
+4. The pull request title must itself be a valid Conventional Commit, because squash merges use it as the commit message.
+5. A changeset is generated only when no existing changeset already declares an equal or higher bump.
+
+When a changeset is missing, CI writes `.changeset/auto-<id>.md` and commits it to the
+pull request branch as `chore(changeset): auto-generate <bump> changeset`. Pull requests
+from forks cannot be auto-committed, so they fail the check and must add the changeset
+manually. Add the `skip-changeset` label to opt out (for example on a release pull request).
+
 ## Changesets workflow
 
-Every pull request that changes published behavior includes a changeset:
+Every pull request that changes published behavior includes a changeset. CI generates it
+from Conventional Commits, so the manual step is only needed when you want a custom
+consumer-facing summary or when the automatic bump is not what you want:
 
 ```bash
 bun run changeset
 ```
 
 Choose the bump type using the table above and write a consumer-facing summary. Commit the generated `.changeset/*.md` file with the code.
+
+To preview what CI would do locally:
+
+```bash
+bun run changeset:check   # fail if a changeset is missing
+bun run changeset:auto    # write the changeset CI would generate
+```
 
 When the pull request is merged to `main`:
 

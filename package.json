@@ -121,6 +121,8 @@
     "test.watch": "stencil test --spec --e2e --watchAll",
     "generate": "stencil generate",
     "changeset": "changeset",
+    "changeset:auto": "node scripts/auto-changeset.mjs --write",
+    "changeset:check": "node scripts/auto-changeset.mjs --check",
     "version": "changeset version",
     "release": "changeset publish",
     "pack:check": "npm pack --dry-run",

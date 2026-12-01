@@ -5,6 +5,8 @@ on:
     branches:
       - main
   pull_request:
+    # `edited` re-runs the title check when a pull request is retitled.
+    types: [opened, synchronize, reopened, edited]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -45,3 +47,53 @@ jobs:
 
       - name: Verify npm package contents
         run: npm pack --dry-run --ignore-scripts
+
+  version-bump:
+    name: Conventional Commits → SemVer bump
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    # Never cancel a run that may be pushing a commit back to the branch.
+    concurrency:
+      group: version-bump-${{ github.ref }}
+      cancel-in-progress: false
+    # The job commits the generated changeset back to the pull request branch.
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout pull request head
+        uses: actions/checkout@v4
+        with:
+          # The head SHA is resolvable for same-repository and fork pull requests.
+          ref: ${{ github.event.pull_request.head.sha }}
+          # Full history is required to diff the pull request against its merge base.
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Validate pull request title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: node scripts/auto-changeset.mjs --validate-title
+
+      - name: Derive SemVer bump and ensure changeset
+        id: bump
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          IS_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        run: node scripts/auto-changeset.mjs --write
+
+      - name: Commit generated changeset
+        if: steps.bump.outputs.created == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .changeset
+          git commit -m "chore(changeset): auto-generate ${{ steps.bump.outputs.bump }} changeset"
+          git push origin HEAD:${{ github.head_ref }}
