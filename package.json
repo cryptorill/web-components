@@ -111,6 +111,7 @@
   "scripts": {
     "build": "stencil build",
     "start": "stencil build --dev --watch --serve",
+    "serve:www": "bun run serve.ts",
     "clean": "node -e \"const fs=require('node:fs');for(const d of ['dist','loader','www','.stencil','playwright-report','test-results'])fs.rmSync(d,{recursive:true,force:true})\"",
     "clean:dist": "node -e \"const fs=require('node:fs');for(const d of ['dist','loader'])fs.rmSync(d,{recursive:true,force:true})\"",
     "test": "bun run test:unit && bun run test:e2e",
