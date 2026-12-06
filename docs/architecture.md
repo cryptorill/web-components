@@ -128,7 +128,7 @@ Raw API Response
 ## Module Structure
 
 ```
-src/
+packages/web-components/src/
 ├── components/              # StencilJS web components
 │   ├── cryptorill-price/
 │   ├── cryptorill-price-diff/

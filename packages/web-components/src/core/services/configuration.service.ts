@@ -4,7 +4,7 @@ import { IAppConfiguration, PartialAppConfiguration } from '../interfaces/config
  * Default configuration values
  */
 const DEFAULT_CONFIGURATION: IAppConfiguration = {
-  apiBaseUrl: 'https://cryptorill-consumer-api.husariasolutions.com/v1/price',
+  apiBaseUrl: 'https://api.cryptorill.com/v1/price',
   defaultPollingInterval: 30000, // 30 seconds
   defaultPriceFlashDuration: 600, // 600ms
   defaultSparklinePoints: 20,

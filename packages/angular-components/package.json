@@ -1,0 +1,51 @@
+{
+  "name": "@cryptorill/angular-components",
+  "version": "1.0.0",
+  "description": "Angular standalone component wrappers for @cryptorill/web-components.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "CryptoRill",
+    "email": "dev@cryptorill.com",
+    "url": "https://github.com/cryptorill"
+  },
+  "homepage": "https://github.com/cryptorill/web-components#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cryptorill/web-components.git",
+    "directory": "packages/angular-components"
+  },
+  "bugs": {
+    "url": "https://github.com/cryptorill/web-components/issues"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "directory": "dist"
+  },
+  "scripts": {
+    "build": "ng-packagr -p ng-package.json -c tsconfig.lib.json && bun ../../scripts/finalize-angular-package.mjs",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "pack:check": "npm pack --dry-run --ignore-scripts"
+  },
+  "dependencies": {
+    "@cryptorill/web-components": "^1.0.0",
+    "tslib": "^2.8.1"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=19.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "devDependencies": {
+    "@angular/compiler": "^21.2.6",
+    "@angular/compiler-cli": "^21.2.6",
+    "@angular/core": "^21.2.6",
+    "ng-packagr": "^21.2.7",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3"
+  }
+}

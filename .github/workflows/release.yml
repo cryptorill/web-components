@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   release:
-    name: Version or publish
+    name: Version or publish all packages
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -46,7 +46,14 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Validate package registry and manifests
+        run: bun run packages:validate
+
       - name: Create release pull request or publish
+        # `bun run version` updates every changed package through Changesets,
+        # then `bun run release` builds the core (which regenerates the
+        # framework proxies), builds every wrapper, and publishes every package
+        # whose local version is not on npm yet.
         uses: changesets/action@v1
         with:
           version: bun run version

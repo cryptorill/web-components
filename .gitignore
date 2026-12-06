@@ -1,11 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build output
 dist/
 www/
 loader/
+*.tsbuildinfo
 
+# Stencil cache
+.stencil/
+
+# Generated framework proxies. These are created by `bun run build:core`
+# and must never be edited by hand or committed.
+/packages/react-components/src/components/stencil-generated/
+/packages/vue-components/src/lib/components.ts
+/packages/angular-components/src/lib/proxies.ts
+/packages/angular-components/src/lib/directives.ts
+/packages/angular-components/src/lib/cryptorill-*.ts
+/packages/angular-components/src/lib/angular-component-lib/
+
+# Test and tooling output
+playwright-report/
+test-results/
+coverage/
+.idea/
+.vscode/
+.sass-cache/
+.versions/
+
+# Logs and temporary files
 *~
 *.sw[mnpcod]
 *.log
 *.lock
+!bun.lock
 *.tmp
 *.tmp.*
 *.tgz
@@ -13,24 +41,13 @@ log.txt
 *.sublime-project
 *.sublime-workspace
 
-.stencil/
-.idea/
-.vscode/
-.sass-cache/
-.versions/
-node_modules/
-$RECYCLE.BIN/
-
+# OS files
 .DS_Store
 Thumbs.db
+$RECYCLE.BIN/
 UserInterfaceState.xcuserstate
+
+# Environment files
 .env
 .env.*
 .npmrc
-!bun.lock
-
-/*-components/
-/playwright-report
-/test-results
-/coverage
-*.tsbuildinfo

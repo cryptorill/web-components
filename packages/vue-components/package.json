@@ -1,0 +1,61 @@
+{
+  "name": "@cryptorill/vue-components",
+  "version": "1.0.0",
+  "description": "Vue 3 wrappers for @cryptorill/web-components.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "CryptoRill",
+    "email": "dev@cryptorill.com",
+    "url": "https://github.com/cryptorill"
+  },
+  "homepage": "https://github.com/cryptorill/web-components#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cryptorill/web-components.git",
+    "directory": "packages/vue-components"
+  },
+  "bugs": {
+    "url": "https://github.com/cryptorill/web-components/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "pack:check": "npm pack --dry-run --ignore-scripts",
+    "prepack": "bun run build"
+  },
+  "dependencies": {
+    "@cryptorill/web-components": "^1.0.0",
+    "@stencil/vue-output-target": "^0.13.1"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.38"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vue": "^3.5.31"
+  }
+}

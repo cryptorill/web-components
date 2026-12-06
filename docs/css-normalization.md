@@ -218,6 +218,6 @@ As the component library grows, consider:
 
 ## Related Files
 
-- [`src/global/normalize.css`](../src/global/normalize.css) - The main normalization stylesheet
-- [`src/global/variables.css`](../src/global/variables.css) - Shared design tokens
-- [`stencil.config.ts`](../stencil.config.ts) - Global style configuration
+- [`src/global/normalize.css`](../packages/web-components/src/global/normalize.css) - The main normalization stylesheet
+- [`src/global/variables.css`](../packages/web-components/src/global/variables.css) - Shared design tokens
+- [`stencil.config.ts`](../packages/web-components/stencil.config.ts) - Global style configuration

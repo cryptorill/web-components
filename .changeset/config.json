@@ -2,7 +2,14 @@
   "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [],
+  "fixed": [
+    [
+      "@cryptorill/web-components",
+      "@cryptorill/react-components",
+      "@cryptorill/angular-components",
+      "@cryptorill/vue-components"
+    ]
+  ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",

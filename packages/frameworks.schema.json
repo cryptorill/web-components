@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CryptoRill framework package registry",
+  "description": "Single source of truth for the npm name, directory and release role of every published package.",
+  "type": "object",
+  "required": [
+    "scope",
+    "packages"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "^@[a-z0-9][a-z0-9._-]*$"
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prefix": {
+          "type": "string"
+        },
+        "suffix": {
+          "type": "string"
+        }
+      }
+    },
+    "packages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "framework",
+          "dir",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "framework": {
+            "description": "Framework key used by the default name template, for example `react`.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "dir": {
+            "description": "Directory name inside packages/.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "role": {
+            "description": "The core package is built by Stencil; wrappers are generated from it.",
+            "enum": [
+              "core",
+              "wrapper"
+            ]
+          },
+          "name": {
+            "description": "Absolute npm package name. Always wins over prefix/suffix/template. Use this when a framework ecosystem requires a special package naming convention.",
+            "type": "string",
+            "pattern": "^@?[a-z0-9][a-z0-9._-]*(\/[a-z0-9][a-z0-9._-]*)?$"
+          },
+          "prefix": {
+            "description": "Optional prefix inserted before the framework key in the default name template, for example `ng-`.",
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$|^$"
+          },
+          "suffix": {
+            "description": "Optional suffix that replaces the default `-components` suffix.",
+            "type": "string",
+            "pattern": "^[a-z0-9._-]+$"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

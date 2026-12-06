@@ -381,7 +381,7 @@ container.registerInstance(PRICE_DATA_SOURCE_TOKEN, new ConditionalMockDataSourc
 ### File Structure
 
 ```
-src/
+packages/web-components/src/
 ├── components/
 │   └── my-component/
 │       ├── my-component.tsx

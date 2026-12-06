@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   verify:
-    name: Build, test, and inspect package
+    name: Build, test, and inspect all packages
     # Pin to 24.04: ubuntu-latest now resolves to 26.04, which the locked
     # Playwright 1.58.2 does not support (no chromium build/deps mapping).
     runs-on: ubuntu-24.04
@@ -30,23 +30,33 @@ jobs:
         with:
           bun-version: 1.3.6
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Build
+      - name: Validate package registry and manifests
+        run: bun run packages:validate
+
+      - name: Build core and framework packages
         run: bun run build
 
       - name: Unit tests
         run: bun run test:unit
 
       - name: Install Playwright browser
-        run: bun x playwright install --with-deps chromium
+        # Playwright is a dependency of the core package, so run the install
+        # through that workspace instead of relying on root bin hoisting.
+        run: bun run --cwd packages/web-components test:e2e:install
 
       - name: End-to-end tests
         run: bun run test:e2e
 
-      - name: Verify npm package contents
-        run: npm pack --dry-run --ignore-scripts
+      - name: Verify every npm tarball
+        run: bun run pack:check
 
   version-bump:
     name: Conventional Commits → SemVer bump
@@ -69,25 +79,32 @@ jobs:
           # Full history is required to diff the pull request against its merge base.
           fetch-depth: 0
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 24
+          bun-version: 1.3.6
 
       - name: Validate pull request title
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: node scripts/auto-changeset.mjs --validate-title
+        run: bun scripts/auto-changeset.mjs --validate-title
 
-      - name: Derive SemVer bump and ensure changeset
+      - name: Derive SemVer bump and ensure changesets
         id: bump
+        # The bump is derived from the public API surface diff. When the
+        # CHANGESET_AI_API_KEY secret is configured, an LLM classifies the same
+        # diff and may raise the bump; without it the deterministic scan alone
+        # decides. Conventional Commits are only a fallback.
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           IS_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
-        run: node scripts/auto-changeset.mjs --write
+          CHANGESET_AI_API_KEY: ${{ secrets.CHANGESET_AI_API_KEY }}
+          CHANGESET_AI_MODEL: ${{ vars.CHANGESET_AI_MODEL || 'gpt-4o-mini' }}
+          CHANGESET_AI_BASE_URL: ${{ vars.CHANGESET_AI_BASE_URL || 'https://api.openai.com/v1' }}
+        run: bun scripts/auto-changeset.mjs --write
 
       - name: Commit generated changeset
         if: steps.bump.outputs.created == 'true'

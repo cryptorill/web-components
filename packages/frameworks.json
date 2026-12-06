@@ -1,0 +1,32 @@
+{
+  "$schema": "./frameworks.schema.json",
+  "scope": "@cryptorill",
+  "defaults": {
+    "prefix": "",
+    "suffix": "-components"
+  },
+  "packages": [
+    {
+      "framework": "web",
+      "dir": "web-components",
+      "role": "core",
+      "name": "@cryptorill/web-components",
+      "notes": "Existing generic package name. Kept unchanged for backwards compatibility."
+    },
+    {
+      "framework": "react",
+      "dir": "react-components",
+      "role": "wrapper"
+    },
+    {
+      "framework": "angular",
+      "dir": "angular-components",
+      "role": "wrapper"
+    },
+    {
+      "framework": "vue",
+      "dir": "vue-components",
+      "role": "wrapper"
+    }
+  ]
+}

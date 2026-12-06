@@ -3,6 +3,11 @@ import { reactOutputTarget } from '@stencil/react-output-target';
 import { angularOutputTarget } from '@stencil/angular-output-target';
 import { vueOutputTarget } from '@stencil/vue-output-target';
 
+// The public name of this Stencil package. The framework wrappers are published
+// as separate packages from packages/*, but they all import the custom elements
+// from this package name.
+const CORE_PACKAGE = '@cryptorill/web-components';
+
 export const config: Config = {
   namespace: 'cryptorill-web-components',
   globalStyle: 'src/global/normalize.css',
@@ -24,28 +29,34 @@ export const config: Config = {
       serviceWorker: null, // disable service workers
       copy: [{ src: '**/test/*.html' }],
     },
-    // React output target
+    // React output target -> packages/react-components
     reactOutputTarget({
-      outDir: '../cryptorill-react/src/components/stencil-generated',
-      stencilPackageName: '@cryptorill/web-components',
+      outDir: '../react-components/src/components/stencil-generated',
+      stencilPackageName: CORE_PACKAGE,
       // Import the pure, side-effect-free modules so unused wrappers can be
       // tree-shaken instead of auto-registering every component.
       customElementsDir: 'tree-shakeable',
       // One module per wrapper instead of a single barrel.
       esModules: true,
     }),
-    // Angular output target
+    // Angular output target -> packages/angular-components
     angularOutputTarget({
-      componentCorePackage: '@cryptorill/web-components',
-      directivesProxyFile: 'angular-components/proxies.ts',
+      componentCorePackage: CORE_PACKAGE,
+      directivesProxyFile: '../angular-components/src/lib/proxies.ts',
+      // Standalone wrappers are the modern Angular default and do not force
+      // consumers to declare a shared NgModule.
+      outputType: 'standalone',
+      customElementsDir: 'components',
+      // One module per wrapper so unused wrappers can be tree-shaken.
+      esModules: true,
     }),
-    // Vue output target
+    // Vue output target -> packages/vue-components
     vueOutputTarget({
-      componentCorePackage: '@cryptorill/web-components',
+      componentCorePackage: CORE_PACKAGE,
       // Import types from the per-component barrel (it re-exports JSX/Components)
       // and register components from the auto-defining component modules.
       customElementsDir: 'components',
-      proxiesFile: 'vue-components/components.ts',
+      proxiesFile: '../vue-components/src/lib/components.ts',
       includeImportCustomElements: true,
     }),
     // Tree-shakeable barrel output (single side-effect-free export module).
