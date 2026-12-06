@@ -9,12 +9,12 @@ concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
-# id-token: write lets the npm CLI exchange a GitHub Actions OIDC token for a
-# short-lived publish credential (npm trusted publishing). No NPM_TOKEN needed.
+# Publishing authenticates with the NPM_TOKEN repository secret (a granular
+# token scoped to @cryptorill with 2FA bypass enabled). Trusted publishing via
+# OIDC is not usable because this npm account cannot enroll in npm's 2FA flow.
 permissions:
   contents: write
   pull-requests: write
-  id-token: write
 
 jobs:
   release:
@@ -62,6 +62,8 @@ jobs:
           title: "chore(release): version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Publishing authenticates through GitHub OIDC (trusted publishing).
-          # No NPM_TOKEN is needed, and this step must stay free of
-          # NODE_AUTH_TOKEN so only the short-lived OIDC credential is used.
+          # Granular npm token scoped to @cryptorill with "bypass 2FA" enabled.
+          # Rotate the NPM_TOKEN secret regularly; it is a long-lived
+          # credential, unlike the short-lived OIDC token trusted publishing
+          # would have used.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
