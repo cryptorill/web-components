@@ -61,6 +61,11 @@ jobs:
           commit: "chore(release): version packages"
           title: "chore(release): version packages"
         env:
+          # The changesets action creates the version branch with `git push`.
+          # `bun install` installs Husky, and the pre-push hook runs the full
+          # build plus Playwright e2e. This job does not install browsers, so
+          # the hook fails and the action never gets to open the version PR.
+          HUSKY: 0
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Granular npm token scoped to @cryptorill with "bypass 2FA" enabled.
           # Rotate the NPM_TOKEN secret regularly; it is a long-lived
