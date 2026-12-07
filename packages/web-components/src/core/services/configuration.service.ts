@@ -1,7 +1,12 @@
 import { IAppConfiguration, PartialAppConfiguration } from '../interfaces/configuration.interface';
 
 /**
- * Default configuration values
+ * Default configuration values.
+ *
+ * `apiBaseUrl` points at the public CryptoRill price API so components work
+ * without an explicit override. Every value can be replaced at runtime through
+ * `window.__CRYPTORILL_CONFIG__` or the `CRYPTORILL_*` environment variables
+ * read by `createConfigurationFromEnv()`.
  */
 const DEFAULT_CONFIGURATION: IAppConfiguration = {
   apiBaseUrl: 'https://api.cryptorill.com/v1/price',
