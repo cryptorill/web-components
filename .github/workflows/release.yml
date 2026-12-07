@@ -9,9 +9,8 @@ concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
-# Publishing authenticates with the NPM_TOKEN repository secret (a granular
-# token scoped to @cryptorill with 2FA bypass enabled). Trusted publishing via
-# OIDC is not usable because this npm account cannot enroll in npm's 2FA flow.
+# Publishing authenticates with the NODE_AUTH_TOKEN repository secret (a
+# granular token scoped to @cryptorill).
 permissions:
   contents: write
   pull-requests: write
@@ -67,8 +66,6 @@ jobs:
           # the hook fails and the action never gets to open the version PR.
           HUSKY: 0
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Granular npm token scoped to @cryptorill with "bypass 2FA" enabled.
-          # Rotate the NPM_TOKEN secret regularly; it is a long-lived
-          # credential, unlike the short-lived OIDC token trusted publishing
-          # would have used.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Granular npm token scoped to @cryptorill.
+          # Rotate the NODE_AUTH_TOKEN secret regularly.
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
