@@ -1,6 +1,6 @@
 {
   "name": "@cryptorill/react-components",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "React wrappers for @cryptorill/web-components.",
   "license": "SEE LICENSE IN LICENSE",
   "author": {
@@ -48,7 +48,7 @@
     "prepack": "bun run build"
   },
   "dependencies": {
-    "@cryptorill/web-components": "^1.0.0",
+    "@cryptorill/web-components": "^1.0.1",
     "@stencil/react-output-target": "^1.4.2"
   },
   "peerDependencies": {

@@ -1,6 +1,6 @@
 {
   "name": "@cryptorill/angular-components",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Angular standalone component wrappers for @cryptorill/web-components.",
   "license": "SEE LICENSE IN LICENSE",
   "author": {
@@ -32,7 +32,7 @@
     "pack:check": "npm pack --dry-run --ignore-scripts"
   },
   "dependencies": {
-    "@cryptorill/web-components": "^1.0.0",
+    "@cryptorill/web-components": "^1.0.1",
     "tslib": "^2.8.1"
   },
   "peerDependencies": {

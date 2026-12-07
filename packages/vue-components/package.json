@@ -1,6 +1,6 @@
 {
   "name": "@cryptorill/vue-components",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Vue 3 wrappers for @cryptorill/web-components.",
   "license": "SEE LICENSE IN LICENSE",
   "author": {
@@ -48,7 +48,7 @@
     "prepack": "bun run build"
   },
   "dependencies": {
-    "@cryptorill/web-components": "^1.0.0",
+    "@cryptorill/web-components": "^1.0.1",
     "@stencil/vue-output-target": "^0.13.1"
   },
   "peerDependencies": {
