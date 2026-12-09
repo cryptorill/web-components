@@ -6,6 +6,13 @@
 
 Framework-agnostic Web Components for cryptocurrency prices, markets, portfolios, and transactions. Built with [Stencil](https://stenciljs.com), the package ships standards-based custom elements that work in plain HTML, React, Vue, Angular, Svelte, or any other framework.
 
+## Live demo
+
+See every component running with live market data at
+**[demo.cryptorill.com](https://demo.cryptorill.com)** — themes, loading
+strategies, and CSS custom properties can be inspected there before you install
+the package.
+
 ## Highlights
 
 - **Standards-based** — custom elements with Shadow DOM and no framework runtime requirement.

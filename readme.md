@@ -13,6 +13,13 @@ The four packages are versioned and published together. Changesets keeps them in
 fixed group, so `@cryptorill/react-components@1.2.3` always wraps
 `@cryptorill/web-components@1.2.3`.
 
+## Live demo
+
+Every component is rendered with live market data at
+**[demo.cryptorill.com](https://demo.cryptorill.com)**. Use it to preview the
+`dark`, `light`, and `gradient` themes, the loading strategies, and the CSS custom
+properties before installing a package.
+
 ## How it works
 
 1. `packages/web-components` is the Stencil project. Its build produces the custom
