@@ -8,7 +8,8 @@
   --cryptorill-market-card-text-secondary-dark: #93b4ca;
   --cryptorill-market-card-text-muted-dark: #93b4ca;
   --cryptorill-market-card-positive-dark: #8cc63f;
-  --cryptorill-market-card-negative-dark: #e5484d;
+  /* Lightened from #e5484d so the 24H LOW value clears 4.5:1 on the card. */
+  --cryptorill-market-card-negative-dark: #f87171;
 
   /* Light theme colors */
   --cryptorill-market-card-bg-primary-light: rgba(255, 255, 255, 0.95);

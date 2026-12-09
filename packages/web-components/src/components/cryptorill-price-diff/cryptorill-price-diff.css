@@ -2,7 +2,9 @@
   /* Theme-aware colors */
   --cryptorill-price-diff-positive-dark: #22c55e;
   --cryptorill-price-diff-positive-light: #16a34a;
-  --cryptorill-price-diff-negative-dark: #ef4444;
+  /* Lightened from #ef4444 so the percentage clears 4.5:1 on the tinted
+     dark surface; the label is rendered at 0.85 opacity below. */
+  --cryptorill-price-diff-negative-dark: #f87171;
   --cryptorill-price-diff-negative-light: #dc2626;
 
   /* Default to dark theme colors */
@@ -64,7 +66,8 @@
 }
 
 .cr-price-diff__label {
-  opacity: 0.7;
+  /* 0.7 dropped the label below 4.5:1 once blended with the tinted surface. */
+  opacity: 0.85;
   font-weight: 500;
   margin-left: 4px;
 }

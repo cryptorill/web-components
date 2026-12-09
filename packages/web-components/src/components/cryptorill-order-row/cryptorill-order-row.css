@@ -5,7 +5,8 @@
   --cryptorill-order-row-border-dark: rgba(255, 255, 255, 0.05);
   --cryptorill-order-row-text-primary-dark: #f8fafc;
   --cryptorill-order-row-text-secondary-dark: #94a3b8;
-  --cryptorill-order-row-text-muted-dark: #64748b;
+  /* Lightened from #64748b so the amount symbol clears 4.5:1 on the row. */
+  --cryptorill-order-row-text-muted-dark: #94a3b8;
   --cryptorill-order-row-bid-dark: #10b981;
   --cryptorill-order-row-ask-dark: #ef4444;
   --cryptorill-order-row-bid-bg-dark: rgba(16, 185, 129, 0.15);
