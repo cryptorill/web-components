@@ -1,6 +1,45 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
+# ---------------------------------------------------------------------------
+# Rebase guard
+#
+# Refuse to push when the current branch is not rebased on the latest
+# origin/main. This catches the "committed before pulling" case, where a
+# merge commit silently drags an old main into the branch.
+#
+# The check is intentionally strict:
+#   1. origin/main must be an ancestor of HEAD (the branch contains all of
+#      main, i.e. it is not behind).
+#   2. There must be no merge commits between origin/main and HEAD (the
+#      history is linear, i.e. it was rebased rather than merged).
+# ---------------------------------------------------------------------------
+echo "Checking branch is rebased on origin/main..."
+
+if ! git fetch --quiet origin main; then
+  echo "❌ Could not fetch origin/main. Check your network/remote and try again."
+  exit 1
+fi
+
+MAIN_SHA=$(git rev-parse FETCH_HEAD)
+
+if ! git merge-base --is-ancestor "$MAIN_SHA" HEAD; then
+  echo "❌ Your branch is not rebased on origin/main (it is behind or diverged)."
+  echo "   Run: git fetch origin && git rebase origin/main"
+  exit 1
+fi
+
+if [ -n "$(git rev-list --merges "$MAIN_SHA"..HEAD)" ]; then
+  echo "❌ Your branch contains merge commits. Rebase instead of merging."
+  echo "   Run: git rebase origin/main"
+  exit 1
+fi
+
+echo "✅ Branch is rebased on origin/main"
+
+# ---------------------------------------------------------------------------
+# Build and test checks
+# ---------------------------------------------------------------------------
 echo "Running pre-push checks..."
 
 # Get essential scripts from package.json
