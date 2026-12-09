@@ -113,6 +113,15 @@
   outline: none;
 }
 
+/* Text fields always match :focus-visible, even on mouse click, so the
+   focus ring above would render as a border whenever the field is clicked.
+   Suppress it here and let each component style its own focus state. */
+:host input:focus-visible,
+:host textarea:focus-visible,
+:host select:focus-visible {
+  outline: none;
+}
+
 /* =================================================================
    Typography Normalization
    ================================================================= */
