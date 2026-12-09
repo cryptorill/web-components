@@ -1,13 +1,14 @@
 :host {
-  /* Theme-aware colors - Dark theme (default) */
-  --cryptorill-market-card-bg-primary-dark: rgba(15, 23, 42, 0.9);
-  --cryptorill-market-card-bg-secondary-dark: rgba(30, 41, 59, 0.6);
-  --cryptorill-market-card-border-dark: rgba(255, 255, 255, 0.08);
-  --cryptorill-market-card-text-primary-dark: #f8fafc;
-  --cryptorill-market-card-text-secondary-dark: #94a3b8;
-  --cryptorill-market-card-text-muted-dark: #64748b;
-  --cryptorill-market-card-positive-dark: #10b981;
-  --cryptorill-market-card-negative-dark: #ef4444;
+  /* Theme-aware colors - Dark theme (default)
+     Deep-water glass: a translucent blue pane with a light edge. */
+  --cryptorill-market-card-bg-primary-dark: rgba(14, 36, 54, 0.55);
+  --cryptorill-market-card-bg-secondary-dark: rgba(255, 255, 255, 0.04);
+  --cryptorill-market-card-border-dark: rgba(160, 210, 245, 0.16);
+  --cryptorill-market-card-text-primary-dark: #e9f5fd;
+  --cryptorill-market-card-text-secondary-dark: #93b4ca;
+  --cryptorill-market-card-text-muted-dark: #93b4ca;
+  --cryptorill-market-card-positive-dark: #8cc63f;
+  --cryptorill-market-card-negative-dark: #e5484d;
 
   /* Light theme colors */
   --cryptorill-market-card-bg-primary-light: rgba(255, 255, 255, 0.95);
@@ -37,15 +38,15 @@
   --cryptorill-market-card-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --cryptorill-market-card-font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
 
-  --cryptorill-market-card-radius: 16px;
+  --cryptorill-market-card-radius: 24px;
   --cryptorill-market-card-radius-sm: 12px;
 
   --cryptorill-market-card-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --cryptorill-market-card-transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 
-  --cryptorill-market-card-shadow-md: 0 8px 32px rgba(0, 0, 0, 0.2);
-  --cryptorill-market-card-shadow-glow: 0 0 40px rgba(99, 102, 241, 0.15);
-  --cryptorill-market-card-backdrop: blur(20px) saturate(180%);
+  --cryptorill-market-card-shadow-md: 0 0 0 rgba(0, 0, 0, 0);
+  --cryptorill-market-card-shadow-glow: 0 0 0 rgba(0, 0, 0, 0);
+  --cryptorill-market-card-backdrop: blur(16px) saturate(150%);
 
   display: block;
   font-family: var(--cryptorill-market-card-font-primary);
@@ -91,7 +92,9 @@
   border: 1px solid var(--cryptorill-market-card-border);
   backdrop-filter: var(--cryptorill-market-card-backdrop);
   -webkit-backdrop-filter: var(--cryptorill-market-card-backdrop);
-  box-shadow: var(--cryptorill-market-card-shadow-md);
+  box-shadow:
+    var(--cryptorill-market-card-shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
   overflow: hidden;
   transition: all var(--cryptorill-market-card-transition-base);
 }

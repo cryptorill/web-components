@@ -1,11 +1,12 @@
 :host {
-  /* Theme-aware colors - Dark theme (default) */
-  --cryptorill-price-ticker-bg-primary-dark: rgba(15, 23, 42, 0.85);
-  --cryptorill-price-ticker-bg-secondary-dark: rgba(30, 41, 59, 0.6);
-  --cryptorill-price-ticker-border-dark: rgba(255, 255, 255, 0.08);
-  --cryptorill-price-ticker-text-primary-dark: #f8fafc;
-  --cryptorill-price-ticker-text-secondary-dark: #94a3b8;
-  --cryptorill-price-ticker-text-muted-dark: #64748b;
+  /* Theme-aware colors - Dark theme (default)
+     Deep-water glass: a translucent blue pane with a light edge. */
+  --cryptorill-price-ticker-bg-primary-dark: rgba(14, 36, 54, 0.55);
+  --cryptorill-price-ticker-bg-secondary-dark: rgba(255, 255, 255, 0.04);
+  --cryptorill-price-ticker-border-dark: rgba(160, 210, 245, 0.16);
+  --cryptorill-price-ticker-text-primary-dark: #e9f5fd;
+  --cryptorill-price-ticker-text-secondary-dark: #93b4ca;
+  --cryptorill-price-ticker-text-muted-dark: #93b4ca;
 
   /* Light theme colors */
   --cryptorill-price-ticker-bg-primary-light: rgba(255, 255, 255, 0.9);
@@ -37,16 +38,16 @@
 
   --cryptorill-price-ticker-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  --cryptorill-price-ticker-radius: 20px;
+  --cryptorill-price-ticker-radius: 24px;
   --cryptorill-price-ticker-radius-sm: 12px;
 
   --cryptorill-price-ticker-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --cryptorill-price-ticker-transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
   --cryptorill-price-ticker-transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
 
-  --cryptorill-price-ticker-shadow-md: 0 8px 32px rgba(0, 0, 0, 0.3);
-  --cryptorill-price-ticker-shadow-glow: 0 0 40px rgba(99, 102, 241, 0.2);
-  --cryptorill-price-ticker-backdrop: blur(20px) saturate(180%);
+  --cryptorill-price-ticker-shadow-md: 0 0 0 rgba(0, 0, 0, 0);
+  --cryptorill-price-ticker-shadow-glow: 0 0 0 rgba(0, 0, 0, 0);
+  --cryptorill-price-ticker-backdrop: blur(16px) saturate(150%);
 
   display: block;
   font-family: var(--cryptorill-price-ticker-font-primary);
@@ -94,7 +95,7 @@
   box-shadow:
     var(--cryptorill-price-ticker-shadow-md),
     var(--cryptorill-price-ticker-shadow-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
   overflow: hidden;
   transition: all var(--cryptorill-price-ticker-transition-base);
 }
@@ -121,8 +122,8 @@
   transform: translateY(-4px);
   box-shadow:
     var(--cryptorill-price-ticker-shadow-md),
-    0 0 60px rgba(99, 102, 241, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 0 60px rgba(56, 169, 224, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* Glow background effect */

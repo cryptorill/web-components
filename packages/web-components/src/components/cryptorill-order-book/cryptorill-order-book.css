@@ -1,14 +1,15 @@
 :host {
-  /* Theme-aware colors - Dark theme (default) */
-  --cryptorill-order-book-bg-primary-dark: rgba(15, 23, 42, 0.95);
-  --cryptorill-order-book-bg-secondary-dark: rgba(30, 41, 59, 0.8);
-  --cryptorill-order-book-border-dark: rgba(255, 255, 255, 0.08);
-  --cryptorill-order-book-text-primary-dark: #f8fafc;
-  --cryptorill-order-book-text-secondary-dark: #94a3b8;
-  --cryptorill-order-book-text-muted-dark: #64748b;
-  --cryptorill-order-book-bid-dark: #10b981;
-  --cryptorill-order-book-ask-dark: #ef4444;
-  --cryptorill-order-book-spread-dark: #f59e0b;
+  /* Theme-aware colors - Dark theme (default)
+     Deep-water glass: a translucent blue pane with a light edge. */
+  --cryptorill-order-book-bg-primary-dark: rgba(14, 36, 54, 0.55);
+  --cryptorill-order-book-bg-secondary-dark: rgba(255, 255, 255, 0.04);
+  --cryptorill-order-book-border-dark: rgba(160, 210, 245, 0.16);
+  --cryptorill-order-book-text-primary-dark: #e9f5fd;
+  --cryptorill-order-book-text-secondary-dark: #93b4ca;
+  --cryptorill-order-book-text-muted-dark: #93b4ca;
+  --cryptorill-order-book-bid-dark: #8cc63f;
+  --cryptorill-order-book-ask-dark: #e5484d;
+  --cryptorill-order-book-spread-dark: #93b4ca;
 
   /* Light theme colors */
   --cryptorill-order-book-bg-primary-light: rgba(255, 255, 255, 0.98);
@@ -40,13 +41,13 @@
   --cryptorill-order-book-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --cryptorill-order-book-font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
 
-  --cryptorill-order-book-radius: 12px;
+  --cryptorill-order-book-radius: 24px;
   --cryptorill-order-book-radius-sm: 8px;
 
   --cryptorill-order-book-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
 
-  --cryptorill-order-book-shadow-md: 0 8px 32px rgba(0, 0, 0, 0.2);
-  --cryptorill-order-book-backdrop: blur(20px) saturate(180%);
+  --cryptorill-order-book-shadow-md: 0 0 0 rgba(0, 0, 0, 0);
+  --cryptorill-order-book-backdrop: blur(16px) saturate(150%);
 
   display: block;
   font-family: var(--cryptorill-order-book-font-primary);
@@ -95,7 +96,9 @@
   border-radius: var(--cryptorill-order-book-radius);
   backdrop-filter: var(--cryptorill-order-book-backdrop);
   -webkit-backdrop-filter: var(--cryptorill-order-book-backdrop);
-  box-shadow: var(--cryptorill-order-book-shadow-md);
+  box-shadow:
+    var(--cryptorill-order-book-shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
   overflow: hidden;
 }
 
