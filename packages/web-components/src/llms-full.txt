@@ -1,0 +1,314 @@
+# CryptoRill Web Components — Full Documentation for LLMs
+
+> 20+ free, framework-agnostic crypto UI components built with Stencil. This demo renders every component with live market data across the dark, light, and gradient themes.
+
+This document is the complete reference for the CryptoRill Web Components demo and the underlying `@cryptorill/web-components` package. It is written for AI assistants and developers who need to understand, evaluate, and integrate the components without visiting multiple pages.
+
+## What is this demo?
+
+This is the live component gallery for [`@cryptorill/web-components`](https://www.npmjs.com/package/@cryptorill/web-components). Every component is rendered with live market data so you can inspect:
+
+- the `dark`, `light`, and `gradient` themes;
+- the `small`, `medium`, and `large` sizes;
+- the loading strategies and CSS custom properties;
+- real-world props, events, and formatting.
+
+The components are standards-based Custom Elements (Custom Elements v1 + Shadow DOM) built with [Stencil](https://stenciljs.com). They work in plain HTML, React, Vue, Angular, Svelte, or any other framework.
+
+## Why use these components
+
+- **Standards-based** — Custom Elements v1 with Shadow DOM and no framework runtime requirement.
+- **20 ready-made components** — from atomic price displays to composite market cards, order books, and transaction lists.
+- **Three loading strategies** — lazy loader, all-components registration, or side-effect-free tree-shakeable imports.
+- **Themeable** — `dark`, `light`, and `gradient` variants plus per-component CSS custom properties.
+- **Typed** — TypeScript declarations and JSX types are included.
+- **Framework wrappers** — React, Angular, and Vue proxies are published as separate packages.
+- **Zero runtime dependencies** — only a browser with Custom Elements v1 support is required.
+- **Free for most teams** — free for individuals, non-profits, and companies under $1M USD annual revenue.
+
+## Component reference
+
+| Component | Description |
+| --- | --- |
+| `cryptorill-amount-input` | Crypto amount input with formatting, validation, and a max button. |
+| `cryptorill-balance` | Wallet balance with multiple currency formats and optional fiat equivalent. |
+| `cryptorill-gas-estimator` | Gas fee estimates for slow, standard, and fast transaction speeds. |
+| `cryptorill-market-card` | Composite market card with price, change, range, volume, and market cap. |
+| `cryptorill-network-status` | Blockchain network status with health indicators. |
+| `cryptorill-order-book` | Two-column order book with asks and bids. |
+| `cryptorill-order-row` | Single order book row with price, amount, total, and depth bar. |
+| `cryptorill-percentage-bar` | Horizontal bar for percentage allocation or dominance. |
+| `cryptorill-portfolio-item` | Portfolio position with holdings, value, P&L, and allocation. |
+| `cryptorill-price` | Price display with currency symbol and flash animation on changes. |
+| `cryptorill-price-alert` | Price alert configuration and status display. |
+| `cryptorill-price-diff` | Price change percentage with arrow and color coding. |
+| `cryptorill-price-ticker` | Composite ticker with price, change, and sparkline for a single asset. |
+| `cryptorill-sparkline` | Canvas-based sparkline chart for historical price data. |
+| `cryptorill-token-icon` | Token icon with a generated-initials fallback. |
+| `cryptorill-trade-history` | Recent trades list with time, price, and amount. |
+| `cryptorill-trading-pair` | Trading pair with base/quote icons, price, change, and optional spread. |
+| `cryptorill-transaction-item` | Single transaction row with type, status, counterparty, amount, and fee. |
+| `cryptorill-transaction-list` | Transaction list with filtering and status indicators. |
+| `cryptorill-volume-bar` | Visual volume indicator with a bar representation. |
+
+## API endpoints
+
+The demo is powered by the CryptoRill API. Base URL: `https://api.cryptorill.com`
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/v1/price?pair={pair}` | Current price and 24h change for a pair (e.g. `btcusdt`). |
+| `GET` | `/v1/price/historical?pair={pair}&limit={n}` | Historical price samples (default 24 points). |
+| `GET` | `/health` | Service health status. |
+| `GET` | `/health/detailed` | Health status with Redis pool metrics. |
+| `GET` | `/swagger-ui` | Interactive OpenAPI documentation. |
+| `GET` | `/api-docs/openapi.json` | OpenAPI specification. |
+
+A WebSocket feed is available for live price updates. See the docs for the current stream URL and message format.
+
+### `GET /v1/price`
+
+```bash
+curl "https://api.cryptorill.com/v1/price?pair=btcusdt"
+```
+
+```json
+{
+  "price": "47470.57",
+  "dayChange": "-1.3817"
+}
+```
+
+### `GET /v1/price/historical`
+
+```bash
+curl "https://api.cryptorill.com/v1/price/historical?pair=btcusdt&limit=24"
+```
+
+```json
+{
+  "pair": "btcusdt",
+  "data": [
+    { "timestamp": 1707830000000, "price": "43250.50" }
+  ]
+}
+```
+
+## Installation
+
+```bash
+npm install @cryptorill/web-components
+```
+
+```bash
+bun add @cryptorill/web-components
+```
+
+```bash
+pnpm add @cryptorill/web-components
+```
+
+```bash
+yarn add @cryptorill/web-components
+```
+
+The package has no runtime dependencies. You only need a browser with Custom Elements v1 support (all current evergreen browsers).
+
+## Quick start
+
+### Plain HTML / CDN
+
+```html
+<script type="module" src="https://unpkg.com/@cryptorill/web-components@1"></script>
+
+<cryptorill-price-ticker symbol="BTC" name="Bitcoin" theme="dark"></cryptorill-price-ticker>
+```
+
+Pin an exact version in production:
+
+```html
+<script type="module" src="https://unpkg.com/@cryptorill/web-components@1.0.0"></script>
+```
+
+### Bundlers — register everything
+
+```ts
+// Registers all components; individual component code is lazy-loaded.
+import '@cryptorill/web-components/register';
+```
+
+### Bundlers — tree-shakeable imports
+
+```ts
+import { defineCustomElementCryptorillPrice, defineCustomElementCryptorillSparkline } from '@cryptorill/web-components';
+
+defineCustomElementCryptorillPrice();
+defineCustomElementCryptorillSparkline();
+```
+
+This is the recommended approach when bundle size matters: unused components are removed by the bundler.
+
+### Bundlers — per-component auto-registration
+
+```ts
+import '@cryptorill/web-components/components/cryptorill-market-card';
+```
+
+### Lazy loader
+
+```ts
+import { defineCustomElements } from '@cryptorill/web-components/loader';
+
+defineCustomElements();
+```
+
+### Global styles
+
+The loader injects the package stylesheet automatically. With tree-shakeable or per-component imports you can import it explicitly:
+
+```ts
+import '@cryptorill/web-components/styles.css';
+```
+
+## Usage examples
+
+```html
+<!-- Atomic price display -->
+<cryptorill-price value="67432.18" currency="$" size="large" theme="dark"></cryptorill-price>
+
+<!-- Price change indicator -->
+<cryptorill-price-diff value="-2.41" label="24h"></cryptorill-price-diff>
+
+<!-- Composite market card -->
+<cryptorill-market-card symbol="BTC" name="Bitcoin" price="67432.18" change24h="2.41" theme="dark"></cryptorill-market-card>
+
+<!-- Amount input with events -->
+<cryptorill-amount-input symbol="ETH" available-balance="2.5" decimals="6"></cryptorill-amount-input>
+
+<script>
+  const input = document.querySelector('cryptorill-amount-input');
+  input.addEventListener('valueChange', event => console.log('Amount:', event.detail));
+  input.addEventListener('validation', event => console.log('Validation:', event.detail));
+</script>
+```
+
+## Using with frameworks
+
+### React
+
+```tsx
+import { CryptorillPrice } from '@cryptorill/react-components';
+
+export function BitcoinPrice() {
+  return <CryptorillPrice value={67432.18} currency="$" theme="dark" />;
+}
+```
+
+### Angular
+
+```ts
+import { CryptorillPrice } from '@cryptorill/angular-components';
+
+@Component({
+  selector: 'app-price',
+  imports: [CryptorillPrice],
+  template: `<cryptorill-price [value]="67432.18" currency="$" theme="dark" />`,
+})
+export class PriceComponent {}
+```
+
+### Vue
+
+```vue
+<script setup lang="ts">
+import { CryptorillPrice } from '@cryptorill/vue-components';
+</script>
+
+<template>
+  <CryptorillPrice :value="67432.18" currency="$" theme="dark" />
+</template>
+```
+
+If you use the custom elements directly without a wrapper, tell the Vue compiler that `cryptorill-*` tags are custom elements:
+
+```ts
+// vite.config.ts
+import vue from '@vitejs/plugin-vue';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: tag => tag.startsWith('cryptorill-'),
+        },
+      },
+    }),
+  ],
+});
+```
+
+For Angular without a wrapper, add `CUSTOM_ELEMENTS_SCHEMA` to the component that uses the elements.
+
+## Theming
+
+Every component exposes `theme="dark" | "light" | "gradient"`. You can also override the CSS custom properties a component defines on `:host`:
+
+```css
+cryptorill-price {
+  --cryptorill-price-positive: #16a34a;
+  --cryptorill-price-negative: #dc2626;
+  --cryptorill-price-font-mono: 'IBM Plex Mono', monospace;
+}
+
+cryptorill-amount-input {
+  --cryptorill-amount-input-bg: rgba(15, 23, 42, 0.95);
+  --cryptorill-amount-input-border: rgba(148, 163, 184, 0.3);
+}
+```
+
+CSS custom property names follow the `--cryptorill-<component>-<token>` pattern. They are part of the public API: renaming or removing a documented token is a breaking change.
+
+## Package entry points
+
+| Import | Purpose |
+| --- | --- |
+| `@cryptorill/web-components` | Side-effect-free tree-shakeable barrel with `defineCustomElement*`. |
+| `@cryptorill/web-components/register` | Registers all components (lazy-loads component code). |
+| `@cryptorill/web-components/loader` | Lazy loader with `defineCustomElements()`. |
+| `@cryptorill/web-components/components/*` | Auto-registering per-component modules. |
+| `@cryptorill/web-components/tree-shakeable/*` | Individual side-effect-free component modules. |
+| `@cryptorill/web-components/styles.css` | Global stylesheet. |
+| `@cryptorill/web-components/dist/*` | Raw distribution files for advanced use cases. |
+
+The tree-shakeable and per-component entries are ESM-only. CommonJS consumers can use `require('@cryptorill/web-components')` (registers all components) or `require('@cryptorill/web-components/loader')`.
+
+## TypeScript
+
+Type declarations are bundled and referenced from the package `exports` map. No separate `@types` package is required.
+
+## Versioning
+
+The package follows [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html):
+
+- **MAJOR** — breaking changes to components, attributes/properties, events, CSS custom properties, or export paths.
+- **MINOR** — backwards-compatible features and new components.
+- **PATCH** — backwards-compatible fixes and internal changes.
+
+The web components package and the framework wrappers are versioned and published together, so a single version number describes a compatible set.
+
+## Licensing
+
+This project uses a **dual license**:
+
+- Free for individuals, non-profits, and commercial entities with annual gross revenue **below $1,000,000 USD**.
+- Commercial entities at or above **$1,000,000 USD** annual gross revenue must obtain a paid commercial license.
+
+See the [LICENSE](https://github.com/cryptorill/web-components/blob/main/packages/web-components/LICENSE) for the complete terms. For commercial licensing, contact **dev@cryptorill.com**.
+
+## Resources
+
+- [Documentation and source](https://github.com/cryptorill/web-components)
+- [Main website](https://cryptorill.com)
+- [Concise overview for LLMs](https://demo.cryptorill.com/llms.txt)

@@ -1,0 +1,95 @@
+# CryptoRill Web Components — Live Demo
+
+> 20+ free, framework-agnostic crypto UI components built with Stencil. This demo renders every component with live market data across the dark, light, and gradient themes.
+
+This is the live component gallery for [`@cryptorill/web-components`](https://www.npmjs.com/package/@cryptorill/web-components). Use it to preview every component, theme, size, and loading strategy before installing the package. The components are standards-based Custom Elements, so they work in plain HTML, React, Vue, Angular, Svelte, or any other framework.
+
+## Why use these components
+
+- **Standards-based** — Custom Elements v1 with Shadow DOM and no framework runtime requirement.
+- **20 ready-made components** — from atomic price displays to composite market cards, order books, and transaction lists.
+- **Three loading strategies** — lazy loader, all-components registration, or side-effect-free tree-shakeable imports.
+- **Themeable** — `dark`, `light`, and `gradient` variants plus per-component CSS custom properties.
+- **Typed** — TypeScript declarations and JSX types are included.
+- **Framework wrappers** — React, Angular, and Vue proxies are published as separate packages.
+- **Zero runtime dependencies** — only a browser with Custom Elements v1 support is required.
+- **Free for most teams** — free for individuals, non-profits, and companies under $1M USD annual revenue.
+
+## UI components
+
+All 20 components are rendered on this page:
+
+- `cryptorill-amount-input` — crypto amount input with formatting, validation, and a max button.
+- `cryptorill-balance` — wallet balance with multiple currency formats and optional fiat equivalent.
+- `cryptorill-gas-estimator` — gas fee estimates for slow, standard, and fast transaction speeds.
+- `cryptorill-market-card` — composite market card with price, change, range, volume, and market cap.
+- `cryptorill-network-status` — blockchain network status with health indicators.
+- `cryptorill-order-book` — two-column order book with asks and bids.
+- `cryptorill-order-row` — single order book row with price, amount, total, and depth bar.
+- `cryptorill-percentage-bar` — horizontal bar for percentage allocation or dominance.
+- `cryptorill-portfolio-item` — portfolio position with holdings, value, P&L, and allocation.
+- `cryptorill-price` — price display with currency symbol and flash animation on changes.
+- `cryptorill-price-alert` — price alert configuration and status display.
+- `cryptorill-price-diff` — price change percentage with arrow and color coding.
+- `cryptorill-price-ticker` — composite ticker with price, change, and sparkline for a single asset.
+- `cryptorill-sparkline` — canvas-based sparkline chart for historical price data.
+- `cryptorill-token-icon` — token icon with a generated-initials fallback.
+- `cryptorill-trade-history` — recent trades list with time, price, and amount.
+- `cryptorill-trading-pair` — trading pair with base/quote icons, price, change, and optional spread.
+- `cryptorill-transaction-item` — single transaction row with type, status, counterparty, amount, and fee.
+- `cryptorill-transaction-list` — transaction list with filtering and status indicators.
+- `cryptorill-volume-bar` — visual volume indicator with a bar representation.
+
+## API endpoints
+
+The demo is powered by the CryptoRill API. Base URL: `https://api.cryptorill.com`
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/v1/price?pair={pair}` | Current price and 24h change for a pair (e.g. `btcusdt`). |
+| `GET` | `/v1/price/historical?pair={pair}&limit={n}` | Historical price samples (default 24 points). |
+| `GET` | `/health` | Service health status. |
+| `GET` | `/health/detailed` | Health status with Redis pool metrics. |
+| `GET` | `/swagger-ui` | Interactive OpenAPI documentation. |
+| `GET` | `/api-docs/openapi.json` | OpenAPI specification. |
+
+A WebSocket feed is available for live price updates. See the docs for the current stream URL and message format.
+
+## Usage examples
+
+### Install and render a component
+
+```bash
+npm install @cryptorill/web-components
+```
+
+```html
+<script type="module" src="https://unpkg.com/@cryptorill/web-components@1"></script>
+
+<cryptorill-price-ticker symbol="BTC" name="Bitcoin" theme="dark"></cryptorill-price-ticker>
+```
+
+### Fetch live data for a component
+
+```bash
+curl "https://api.cryptorill.com/v1/price?pair=btcusdt"
+```
+
+```json
+{
+  "price": "47470.57",
+  "dayChange": "-1.3817"
+}
+```
+
+## Framework wrappers
+
+- [@cryptorill/react-components](https://www.npmjs.com/package/@cryptorill/react-components): Typed React wrappers.
+- [@cryptorill/angular-components](https://www.npmjs.com/package/@cryptorill/angular-components): Standalone Angular wrappers.
+- [@cryptorill/vue-components](https://www.npmjs.com/package/@cryptorill/vue-components): Typed Vue 3 wrappers.
+
+## Resources
+
+- [Documentation and source](https://github.com/cryptorill/web-components)
+- [Main website](https://cryptorill.com)
+- [Full documentation for LLMs](https://demo.cryptorill.com/llms-full.txt)

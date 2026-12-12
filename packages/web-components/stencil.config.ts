@@ -27,7 +27,13 @@ export const config: Config = {
     {
       type: 'www',
       serviceWorker: null, // disable service workers
-      copy: [{ src: '**/test/*.html' }],
+      copy: [
+        { src: '**/test/*.html' },
+        // Serve the LLM discovery files at the demo root so AI assistants can
+        // read them at https://demo.cryptorill.com/llms.txt and /llms-full.txt.
+        { src: 'llms.txt' },
+        { src: 'llms-full.txt' },
+      ],
     },
     // React output target -> packages/react-components
     reactOutputTarget({
