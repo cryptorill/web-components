@@ -20,6 +20,77 @@ Every component is rendered with live market data at
 `dark`, `light`, and `gradient` themes, the loading strategies, and the CSS custom
 properties before installing a package.
 
+## Installation
+
+Install the core package with your package manager of choice:
+
+```bash
+npm install @cryptorill/web-components
+```
+
+```bash
+bun add @cryptorill/web-components
+```
+
+```bash
+pnpm add @cryptorill/web-components
+```
+
+```bash
+yarn add @cryptorill/web-components
+```
+
+The package has no runtime dependencies and only requires a browser with Custom
+Elements v1 support. The framework wrappers are installed the same way:
+
+```bash
+bun add @cryptorill/react-components    # React
+bun add @cryptorill/angular-components  # Angular (standalone)
+bun add @cryptorill/vue-components      # Vue 3
+```
+
+## Example component
+
+The quickest way to try a component is the CDN bundle, which registers every
+custom element and lazy-loads component code on demand:
+
+```html
+<script type="module" src="https://unpkg.com/@cryptorill/web-components@1"></script>
+
+<cryptorill-price value="67432.18" currency="$" size="large" theme="dark"></cryptorill-price>
+```
+
+With a bundler, register the components once and use the tags in your markup:
+
+```ts
+// Registers all components; individual component code is lazy-loaded.
+import '@cryptorill/web-components/register';
+```
+
+```html
+<cryptorill-price-ticker symbol="BTC" name="Bitcoin" theme="dark"></cryptorill-price-ticker>
+```
+
+Properties can be updated at runtime and the component reacts to the change:
+
+```html
+<script>
+  const price = document.querySelector('cryptorill-price');
+  price.value = 68120.4; // flashes green/red on change
+</script>
+```
+
+For bundle-size-sensitive apps, import only the components you need:
+
+```ts
+import { defineCustomElementCryptorillPrice } from '@cryptorill/web-components';
+
+defineCustomElementCryptorillPrice();
+```
+
+See [`packages/web-components/README.md`](packages/web-components/README.md) for
+the full component list, events, theming tokens, and every loading strategy.
+
 ## How it works
 
 1. `packages/web-components` is the Stencil project. Its build produces the custom
