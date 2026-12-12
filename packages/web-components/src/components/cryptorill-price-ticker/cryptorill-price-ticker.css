@@ -239,7 +239,7 @@
     opacity: 0.8;
   }
   100% {
-    transform: scale(2.5);
+    transform: scale(1);
     opacity: 0;
   }
 }
@@ -468,6 +468,7 @@
   .cr-price-ticker__pulse--active::before,
   .cr-price-ticker__pulse--active::after {
     animation: none;
+    transform: scale(0.8);
   }
 
   .cr-price-ticker__skeleton-price,
