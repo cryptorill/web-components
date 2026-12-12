@@ -1,5 +1,13 @@
 # @cryptorill/react-components
 
+## 1.1.1
+
+### Patch Changes
+
+- 09c1559: Reduce the LIVE pulse disc size by one third in the price ticker, including the reduced-motion fallback.
+- Updated dependencies [09c1559]
+  - @cryptorill/web-components@1.1.1
+
 ## 1.1.0
 
 ### Minor Changes
