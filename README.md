@@ -20,6 +20,22 @@ Every component is rendered with live market data at
 `dark`, `light`, and `gradient` themes, the loading strategies, and the CSS custom
 properties before installing a package.
 
+## Crypto Data API
+
+CryptoRill also exposes a public crypto market-data API at
+`https://api.cryptorill.com`. It requires no account, API key, or payment
+information, and CORS is enabled for all origins
+(`Access-Control-Allow-Origin: *`). The API is free for individuals, non-profits,
+and companies with annual gross revenue under $1M USD.
+
+- `GET /v1/price?pair=btcusdt` - current price and 24-hour change.
+- `GET /v1/price/historical?pair=btcusdt&limit=24` - historical price samples.
+- `GET /health` - service health.
+- `GET /swagger-ui/` - interactive OpenAPI documentation.
+- `GET /api-docs/openapi.json` - OpenAPI specification.
+
+See [`docs/api.md`](docs/api.md) for authentication, CORS, limits, and examples.
+
 ## Installation
 
 Install the core package with your package manager of choice:
