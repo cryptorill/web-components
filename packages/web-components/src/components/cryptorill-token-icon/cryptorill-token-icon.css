@@ -40,7 +40,7 @@
   justify-content: center;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid var(--cryptorill-token-icon-border);
+  border: 1px solid var(--cryptorill-token-icon-border);
   transition:
     transform var(--cryptorill-token-icon-transition-fast),
     box-shadow var(--cryptorill-token-icon-transition-fast);

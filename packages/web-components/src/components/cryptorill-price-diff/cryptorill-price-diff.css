@@ -74,7 +74,7 @@
 
 /* Size variants */
 .cr-price-diff--small {
-  padding: 6px 10px;
+  padding: 4px 8px;
   font-size: 12px;
 }
 
@@ -87,7 +87,7 @@
 }
 
 .cr-price-diff--medium {
-  padding: 8px 14px;
+  padding: 6px 10px;
   font-size: 14px;
 }
 
@@ -96,7 +96,7 @@
 }
 
 .cr-price-diff--large {
-  padding: 12px 18px;
+  padding: 8px 14px;
   font-size: 16px;
 }
 
