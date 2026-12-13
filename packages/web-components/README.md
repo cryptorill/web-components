@@ -237,6 +237,19 @@ export default defineConfig({
 });
 ```
 
+### Svelte
+
+Svelte uses the custom elements directly; no wrapper package is required. The
+`cryptorill-*` tags are treated as standard custom elements.
+
+```svelte
+<script lang="ts">
+  import '@cryptorill/web-components/register';
+</script>
+
+<cryptorill-price-ticker symbol="BTC" name="Bitcoin" theme="dark"></cryptorill-price-ticker>
+```
+
 ### Angular (custom elements without a wrapper)
 
 Add `CUSTOM_ELEMENTS_SCHEMA` to the module or standalone component that uses the elements:
