@@ -1,5 +1,21 @@
 # @cryptorill/react-components
 
+## 1.2.0
+
+### Minor Changes
+
+- 25a6d9c: Bundle cryptocurrency icons for all supported assets and display them across asset-related components.
+
+  - `cryptorill-token-icon` automatically resolves bundled SVG icons by symbol (including legacy `MATIC` and common network aliases) and keeps the generated-initials fallback for unknown symbols or image errors.
+  - `cryptorill-price-ticker`, `cryptorill-price-alert`, `cryptorill-amount-input`, `cryptorill-balance`, `cryptorill-order-book`, `cryptorill-trade-history`, `cryptorill-network-status`, `cryptorill-gas-estimator`, and `cryptorill-transaction-item` now display the asset icon.
+  - Added coin metadata names and gradients for all supported assets.
+  - Icons are bundled from CC0/MIT sources; see `packages/web-components/THIRD_PARTY_LICENSES.txt`.
+
+### Patch Changes
+
+- Updated dependencies [25a6d9c]
+  - @cryptorill/web-components@1.2.0
+
 ## 1.1.2
 
 ### Patch Changes
