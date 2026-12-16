@@ -1,5 +1,13 @@
 # @cryptorill/react-components
 
+## 1.2.1
+
+### Patch Changes
+
+- 5571caf: Smooth and resize the LIVE pulse animation in the price ticker with compositor-friendly expanding rings, a slower cycle, and a smaller glow. Add the landing site's favicon assets to the demo page.
+- Updated dependencies [5571caf]
+  - @cryptorill/web-components@1.2.1
+
 ## 1.2.0
 
 ### Minor Changes
