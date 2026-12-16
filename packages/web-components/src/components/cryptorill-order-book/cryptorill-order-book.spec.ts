@@ -34,6 +34,16 @@ describe('cryptorill-order-book', () => {
     expect(page.root?.shadowRoot?.textContent).toContain('BTC/USDT Order Book');
   });
 
+  it('displays asset icon in the header', async () => {
+    const page = await newSpecPage({
+      components: [CryptorillOrderBook],
+      html: '<cryptorill-order-book crypto-symbol="ETH"></cryptorill-order-book>',
+    });
+
+    const icon = page.root?.shadowRoot?.querySelector('.cr-order-book__header cryptorill-token-icon');
+    expect(icon).toBeTruthy();
+  });
+
   it('renders bid order rows', async () => {
     const page = await newSpecPage({
       components: [CryptorillOrderBook],

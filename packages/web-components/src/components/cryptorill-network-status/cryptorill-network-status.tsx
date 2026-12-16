@@ -64,19 +64,6 @@ export class CryptorillNetworkStatus {
     return icons[this.status];
   }
 
-  private get networkIcon(): string {
-    const icons: Record<string, string> = {
-      ethereum: '◆',
-      polygon: '⬡',
-      bsc: 'B',
-      arbitrum: 'A',
-      optimism: 'O',
-      avalanche: '🔺',
-      solana: '◎',
-    };
-    return icons[this.network.toLowerCase()] || '🌐';
-  }
-
   private formatLatency(): string {
     if (this.latency < 100) return `${this.latency}ms`;
     if (this.latency < 1000) return `${this.latency}ms`;
@@ -105,7 +92,7 @@ export class CryptorillNetworkStatus {
         <div class={`cryptorill-network-status ${themeClass} ${statusClass}`}>
           <div class="cr-network-status__header">
             <div class="cr-network-status__network">
-              <span class="cr-network-status__network-icon">{this.networkIcon}</span>
+              <cryptorill-token-icon class="cr-network-status__network-icon" symbol={this.network} size="sm" theme={this.theme}></cryptorill-token-icon>
               <span class="cr-network-status__network-name">{this.network}</span>
             </div>
 

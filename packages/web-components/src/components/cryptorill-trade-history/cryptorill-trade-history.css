@@ -69,6 +69,12 @@
   color: var(--cryptorill-trade-history-text);
 }
 
+.cr-trade-history__pair-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .cr-trade-history__pair {
   font-size: 12px;
   color: var(--cryptorill-trade-history-text-muted);

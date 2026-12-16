@@ -1,4 +1,5 @@
-import { Component, Host, h, Prop, State } from '@stencil/core';
+import { Component, Host, h, Prop, State, Watch } from '@stencil/core';
+import { getTokenIconSrc } from '../../core/services/token-icon.service';
 
 /**
  * Cryptorill Token Icon Component
@@ -37,6 +38,20 @@ export class CryptorillTokenIcon {
   @Prop() theme: 'dark' | 'light' | 'gradient' = 'dark';
 
   @State() imageError: boolean = false;
+
+  @Watch('symbol')
+  handleSymbolChange(): void {
+    this.imageError = false;
+  }
+
+  @Watch('src')
+  handleSrcChange(): void {
+    this.imageError = false;
+  }
+
+  private get resolvedSrc(): string | undefined {
+    return this.src || getTokenIconSrc(this.symbol);
+  }
 
   private get displayFallback(): string {
     if (this.fallback) {
@@ -110,7 +125,8 @@ export class CryptorillTokenIcon {
   render() {
     const sizeClass = `cr-token-icon--${this.size}`;
     const themeClass = `cr-token-icon--theme-${this.theme}`;
-    const hasImage = this.src && !this.imageError;
+    const iconSrc = this.resolvedSrc;
+    const hasImage = Boolean(iconSrc) && !this.imageError;
 
     return (
       <Host>
@@ -121,7 +137,7 @@ export class CryptorillTokenIcon {
           aria-label={`${this.symbol} icon`}
         >
           {hasImage ? (
-            <img class="cr-token-icon__image" src={this.src} alt={this.symbol} onError={this.handleImageError} />
+            <img class="cr-token-icon__image" src={iconSrc} alt={this.symbol} onError={this.handleImageError} />
           ) : (
             <span class="cr-token-icon__initials" style={{ color: this.textColor }}>
               {this.initials}

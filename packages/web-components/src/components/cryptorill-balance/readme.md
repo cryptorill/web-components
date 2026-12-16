@@ -24,6 +24,19 @@ Displays wallet balance with multiple currency formats and optional fiat equival
 | `theme`        | `theme`         | Theme variant: 'dark' \| 'light' \| 'gradient'          | `"dark" \| "gradient" \| "light"` | `'dark'`    |
 
 
+## Dependencies
+
+### Depends on
+
+- [cryptorill-token-icon](../cryptorill-token-icon)
+
+### Graph
+```mermaid
+graph TD;
+  cryptorill-balance --> cryptorill-token-icon
+  style cryptorill-balance fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

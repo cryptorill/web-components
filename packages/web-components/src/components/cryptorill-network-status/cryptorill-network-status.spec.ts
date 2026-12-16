@@ -20,6 +20,9 @@ describe('cryptorill-network-status', () => {
 
     const networkName = page.root?.shadowRoot?.querySelector('.cr-network-status__network-name');
     expect(networkName?.textContent).toBe('Polygon');
+
+    const networkIcon = page.root?.shadowRoot?.querySelector('.cr-network-status__network cryptorill-token-icon');
+    expect(networkIcon).toBeTruthy();
   });
 
   it('displays correct status indicator', async () => {

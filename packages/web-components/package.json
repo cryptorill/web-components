@@ -100,7 +100,8 @@
   "files": [
     "dist/",
     "loader/",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "THIRD_PARTY_LICENSES.txt"
   ],
   "engines": {
     "node": ">=18.0.0"

@@ -27,6 +27,19 @@ Displays price alert configuration and status
 | `toggleAlert` | Emitted when alert is toggled | `CustomEvent<boolean>` |
 
 
+## Dependencies
+
+### Depends on
+
+- [cryptorill-token-icon](../cryptorill-token-icon)
+
+### Graph
+```mermaid
+graph TD;
+  cryptorill-price-alert --> cryptorill-token-icon
+  style cryptorill-price-alert fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

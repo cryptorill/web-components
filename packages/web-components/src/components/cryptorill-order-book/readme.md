@@ -31,11 +31,13 @@ Dependencies:
 
 ### Depends on
 
+- [cryptorill-token-icon](../cryptorill-token-icon)
 - [cryptorill-order-row](../cryptorill-order-row)
 
 ### Graph
 ```mermaid
 graph TD;
+  cryptorill-order-book --> cryptorill-token-icon
   cryptorill-order-book --> cryptorill-order-row
   style cryptorill-order-book fill:#f9f,stroke:#333,stroke-width:4px
 ```

@@ -59,6 +59,14 @@ export class CryptorillTradeHistory {
     return this.trades || [];
   }
 
+  private get pairAssets(): string[] {
+    return this.pairSymbol
+      .split('/')
+      .map(asset => asset.trim())
+      .filter(Boolean)
+      .slice(0, 2);
+  }
+
   private get displayedTrades(): Trade[] {
     return this.parsedTrades.slice(0, this.maxItems);
   }
@@ -89,7 +97,12 @@ export class CryptorillTradeHistory {
         <div class={`cryptorill-trade-history ${themeClass}`}>
           <div class="cr-trade-history__header">
             <h3 class="cr-trade-history__title">Recent Trades</h3>
-            <span class="cr-trade-history__pair">{this.pairSymbol}</span>
+            <div class="cr-trade-history__pair-group">
+              {this.pairAssets.map(asset => (
+                <cryptorill-token-icon symbol={asset} size="sm" theme={this.theme}></cryptorill-token-icon>
+              ))}
+              <span class="cr-trade-history__pair">{this.pairSymbol}</span>
+            </div>
           </div>
 
           <div class="cr-trade-history__table-header">

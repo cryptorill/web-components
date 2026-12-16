@@ -194,6 +194,9 @@ export class CryptorillAmountInput {
             />
 
             <div class="cr-amount-input__suffix">
+              {this.symbol && (
+                <cryptorill-token-icon symbol={this.symbol} size="sm" theme={this.theme}></cryptorill-token-icon>
+              )}
               <span class="cr-amount-input__symbol">{this.symbol}</span>
 
               {this.showMaxButton && this.availableBalance > 0 && (

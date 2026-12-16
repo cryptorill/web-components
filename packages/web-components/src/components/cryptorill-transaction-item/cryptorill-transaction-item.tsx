@@ -152,7 +152,12 @@ export class CryptorillTransactionItem {
           </div>
 
           <div class="cr-transaction-item__amount-section">
-            <span class={`cr-transaction-item__amount cr-transaction-item__amount--${this.type}`}>{this.formattedAmount}</span>
+            <div class="cr-transaction-item__amount-row">
+              {this.symbol && (
+                <cryptorill-token-icon symbol={this.symbol} size="sm" theme={this.theme}></cryptorill-token-icon>
+              )}
+              <span class={`cr-transaction-item__amount cr-transaction-item__amount--${this.type}`}>{this.formattedAmount}</span>
+            </div>
             <span class={`cr-transaction-item__status cr-transaction-item__status--${this.status}`}>
               <span class="cr-transaction-item__status-icon">{this.statusIcon}</span>
               <span class="cr-transaction-item__status-text">{this.status}</span>

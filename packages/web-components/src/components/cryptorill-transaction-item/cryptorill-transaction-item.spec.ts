@@ -32,6 +32,9 @@ describe('cryptorill-transaction-item', () => {
     const amountElement = page.root?.shadowRoot?.querySelector('.cr-transaction-item__amount');
     expect(amountElement?.textContent).toContain('1.5');
     expect(amountElement?.textContent).toContain('ETH');
+
+    const assetIcon = page.root?.shadowRoot?.querySelector('.cr-transaction-item__amount-row cryptorill-token-icon');
+    expect(assetIcon).toBeTruthy();
   });
 
   it('applies theme classes correctly', async () => {

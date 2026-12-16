@@ -35,9 +35,13 @@
 }
 
 .cryptorill-token-icon {
+  --cr-token-icon-size-fallback: 32px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+  width: var(--cryptorill-token-icon-size, var(--cr-token-icon-size-fallback));
+  height: var(--cryptorill-token-icon-size, var(--cr-token-icon-size-fallback));
   border-radius: 50%;
   overflow: hidden;
   border: 1px solid var(--cryptorill-token-icon-border);
@@ -52,6 +56,7 @@
 }
 
 .cr-token-icon__image {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -67,8 +72,7 @@
 
 /* Size variants */
 .cr-token-icon--sm {
-  width: 24px;
-  height: 24px;
+  --cr-token-icon-size-fallback: 24px;
 }
 
 .cr-token-icon--sm .cr-token-icon__initials {
@@ -76,8 +80,7 @@
 }
 
 .cr-token-icon--md {
-  width: 32px;
-  height: 32px;
+  --cr-token-icon-size-fallback: 32px;
 }
 
 .cr-token-icon--md .cr-token-icon__initials {
@@ -85,8 +88,7 @@
 }
 
 .cr-token-icon--lg {
-  width: 48px;
-  height: 48px;
+  --cr-token-icon-size-fallback: 48px;
 }
 
 .cr-token-icon--lg .cr-token-icon__initials {

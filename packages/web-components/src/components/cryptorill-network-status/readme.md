@@ -21,6 +21,19 @@ Displays blockchain network status with health indicators
 | `theme`       | `theme`        | Theme variant: 'dark' \| 'light' \| 'gradient'      | `"dark" \| "gradient" \| "light"`     | `'dark'`     |
 
 
+## Dependencies
+
+### Depends on
+
+- [cryptorill-token-icon](../cryptorill-token-icon)
+
+### Graph
+```mermaid
+graph TD;
+  cryptorill-network-status --> cryptorill-token-icon
+  style cryptorill-network-status fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

@@ -70,7 +70,7 @@
 }
 
 .cr-network-status__network-icon {
-  font-size: 18px;
+  display: inline-flex;
 }
 
 .cr-network-status__network-name {

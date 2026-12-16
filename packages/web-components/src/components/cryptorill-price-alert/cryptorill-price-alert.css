@@ -69,8 +69,15 @@
 
 .cr-price-alert__asset {
   display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cr-price-alert__asset-info {
+  display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .cr-price-alert__symbol {

@@ -105,6 +105,13 @@ export { NoopLogger, noopLogger } from './services/noop-logger.service';
 export { ConfigurationService, configurationService, createConfigurationFromEnv } from './services/configuration.service';
 export { FetchHttpClient, HttpError, createFetchHttpClient } from './services/fetch-http-client.service';
 export { CoinMetadataService, coinMetadataService } from './services/coin-metadata.service';
+export {
+  getTokenIconSrc,
+  hasTokenIcon,
+  getTokenIconSymbols,
+  resolveTokenIconSymbol,
+  normalizeTokenSymbol,
+} from './services/token-icon.service';
 export { PollingService, createPollingService } from './services/polling.service';
 export { ErrorHandlerService, IErrorHandler } from './services/error-handler.service';
 export { RetryService, IRetryService, RetryOptions } from './services/retry.service';

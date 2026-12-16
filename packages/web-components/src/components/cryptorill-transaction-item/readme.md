@@ -23,9 +23,14 @@
 
  - [cryptorill-transaction-list](../cryptorill-transaction-list)
 
+### Depends on
+
+- [cryptorill-token-icon](../cryptorill-token-icon)
+
 ### Graph
 ```mermaid
 graph TD;
+  cryptorill-transaction-item --> cryptorill-token-icon
   cryptorill-transaction-list --> cryptorill-transaction-item
   style cryptorill-transaction-item fill:#f9f,stroke:#333,stroke-width:4px
 ```

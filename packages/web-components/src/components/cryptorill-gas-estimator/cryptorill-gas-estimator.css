@@ -73,8 +73,7 @@
 }
 
 .cr-gas-estimator__network-icon {
-  font-size: 18px;
-  color: var(--cryptorill-gas-estimator-primary);
+  display: inline-flex;
 }
 
 .cr-gas-estimator__network-name {

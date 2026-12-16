@@ -22,6 +22,16 @@ describe('cryptorill-amount-input', () => {
     expect(symbol?.textContent).toBe('ETH');
   });
 
+  it('renders asset icon when symbol is provided', async () => {
+    const page = await newSpecPage({
+      components: [CryptorillAmountInput],
+      html: '<cryptorill-amount-input symbol="BTC"></cryptorill-amount-input>',
+    });
+
+    const icon = page.root?.shadowRoot?.querySelector('.cr-amount-input__suffix cryptorill-token-icon');
+    expect(icon).toBeTruthy();
+  });
+
   it('shows max button when available balance is provided', async () => {
     const page = await newSpecPage({
       components: [CryptorillAmountInput],

@@ -20,6 +20,9 @@ describe('cryptorill-gas-estimator', () => {
 
     const networkName = page.root?.shadowRoot?.querySelector('.cr-gas-estimator__network-name');
     expect(networkName?.textContent).toBe('Polygon');
+
+    const tokenIcon = page.root?.shadowRoot?.querySelector('.cr-gas-estimator__network cryptorill-token-icon');
+    expect(tokenIcon).toBeTruthy();
   });
 
   it('displays gas limit', async () => {

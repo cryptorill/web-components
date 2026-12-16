@@ -207,6 +207,7 @@ describe('cryptorill-price-ticker', () => {
 
     const icon = page.root?.shadowRoot?.querySelector('.cr-price-ticker__icon');
     expect(icon).toBeTruthy();
+    expect(icon?.querySelector('cryptorill-token-icon')).toBeTruthy();
   });
 
   it('displays display name from metadata', async () => {

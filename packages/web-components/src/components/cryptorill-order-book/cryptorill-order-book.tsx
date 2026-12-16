@@ -154,7 +154,12 @@ export class CryptorillOrderBook {
         <div class={`cryptorill-order-book ${themeClass}`}>
           {/* Header */}
           <div class="cr-order-book__header">
-            <h3 class="cr-order-book__title">{this.bookTitle}</h3>
+            <div class="cr-order-book__title-group">
+              {this.cryptoSymbol && (
+                <cryptorill-token-icon symbol={this.cryptoSymbol} size="sm" theme={this.theme}></cryptorill-token-icon>
+              )}
+              <h3 class="cr-order-book__title">{this.bookTitle}</h3>
+            </div>
             {this.grouping > 0 && <span class="cr-order-book__grouping">Grouped by {this.grouping}</span>}
           </div>
 

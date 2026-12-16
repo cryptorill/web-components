@@ -33,6 +33,19 @@ Cryptocurrency amount input with formatting, validation, and max button
 | `valueChange` | Emitted when value changes      | `CustomEvent<number>`                                     |
 
 
+## Dependencies
+
+### Depends on
+
+- [cryptorill-token-icon](../cryptorill-token-icon)
+
+### Graph
+```mermaid
+graph TD;
+  cryptorill-amount-input --> cryptorill-token-icon
+  style cryptorill-amount-input fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

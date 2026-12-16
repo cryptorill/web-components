@@ -78,4 +78,14 @@ describe('cryptorill-trade-history', () => {
     const pairElement = page.root?.shadowRoot?.querySelector('.cr-trade-history__pair');
     expect(pairElement?.textContent).toBe('ETH/USDT');
   });
+
+  it('displays asset icons for the trading pair', async () => {
+    const page = await newSpecPage({
+      components: [CryptorillTradeHistory],
+      html: '<cryptorill-trade-history pair-symbol="ETH/USDT"></cryptorill-trade-history>',
+    });
+
+    const icons = page.root?.shadowRoot?.querySelectorAll('.cr-trade-history__pair-group cryptorill-token-icon');
+    expect(icons?.length).toBe(2);
+  });
 });

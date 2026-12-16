@@ -18,6 +18,7 @@
     "build": "bun run scripts/build-packages.mjs",
     "build:core": "bun run --cwd packages/web-components build",
     "build:wrappers": "bun run scripts/build-packages.mjs --wrappers-only",
+    "icons:generate": "bun scripts/generate-token-icons.mjs",
     "test": "bun run test:unit && bun run test:e2e",
     "test:unit": "bun run --cwd packages/web-components test:unit",
     "test:e2e": "bun run --cwd packages/web-components test:e2e",

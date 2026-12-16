@@ -24,6 +24,19 @@
 | `speedChange` | Emitted when speed selection changes | `CustomEvent<"fast" \| "slow" \| "standard">` |
 
 
+## Dependencies
+
+### Depends on
+
+- [cryptorill-token-icon](../cryptorill-token-icon)
+
+### Graph
+```mermaid
+graph TD;
+  cryptorill-gas-estimator --> cryptorill-token-icon
+  style cryptorill-gas-estimator fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

@@ -116,18 +116,6 @@ export class CryptorillGasEstimator {
     return times[speed];
   }
 
-  private getNetworkIcon(): string {
-    const icons: Record<string, string> = {
-      ethereum: '◆',
-      polygon: '⬡',
-      bsc: 'B',
-      arbitrum: 'A',
-      optimism: 'O',
-      avalanche: 'A',
-    };
-    return icons[this.network.toLowerCase()] || '◆';
-  }
-
   render() {
     const themeClass = `cr-gas-estimator--theme-${this.theme}`;
 
@@ -136,7 +124,12 @@ export class CryptorillGasEstimator {
         <div class={`cryptorill-gas-estimator ${themeClass}`}>
           <div class="cr-gas-estimator__header">
             <div class="cr-gas-estimator__network">
-              <span class="cr-gas-estimator__network-icon">{this.getNetworkIcon()}</span>
+              <cryptorill-token-icon
+                class="cr-gas-estimator__network-icon"
+                symbol={this.tokenSymbol || this.network}
+                size="sm"
+                theme={this.theme}
+              ></cryptorill-token-icon>
               <span class="cr-gas-estimator__network-name">{this.network.charAt(0).toUpperCase() + this.network.slice(1)}</span>
             </div>
             <span class="cr-gas-estimator__gas-limit">Gas Limit: {this.gasLimit.toLocaleString()}</span>

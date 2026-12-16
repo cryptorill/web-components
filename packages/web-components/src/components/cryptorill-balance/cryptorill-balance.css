@@ -67,8 +67,15 @@
 /* Amount wrapper */
 .cr-balance__amount-wrapper {
   display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cr-balance__amount-info {
+  display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .cr-balance__amount {

@@ -29,6 +29,26 @@ describe('cryptorill-balance', () => {
     expect(amountElement?.textContent).toContain('ETH');
   });
 
+  it('renders asset icon for known crypto symbols', async () => {
+    const page = await newSpecPage({
+      components: [CryptorillBalance],
+      html: '<cryptorill-balance amount="1.5" symbol="ETH"></cryptorill-balance>',
+    });
+
+    const icon = page.root?.shadowRoot?.querySelector('.cr-balance__amount-wrapper cryptorill-token-icon');
+    expect(icon).toBeTruthy();
+  });
+
+  it('does not render asset icon for fiat symbols', async () => {
+    const page = await newSpecPage({
+      components: [CryptorillBalance],
+      html: '<cryptorill-balance amount="100" symbol="USD"></cryptorill-balance>',
+    });
+
+    const icon = page.root?.shadowRoot?.querySelector('cryptorill-token-icon');
+    expect(icon).toBeFalsy();
+  });
+
   it('shows fiat equivalent when showFiat is true', async () => {
     const page = await newSpecPage({
       components: [CryptorillBalance],

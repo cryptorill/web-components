@@ -30,6 +30,7 @@ Displays a list of transactions with optional filtering and status indicators
 ```mermaid
 graph TD;
   cryptorill-transaction-list --> cryptorill-transaction-item
+  cryptorill-transaction-item --> cryptorill-token-icon
   style cryptorill-transaction-list fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

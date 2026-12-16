@@ -12,21 +12,32 @@ describe('cryptorill-token-icon', () => {
     expect(page.root?.shadowRoot?.querySelector('.cryptorill-token-icon')).toBeTruthy();
   });
 
-  it('renders with symbol and displays initials', async () => {
+  it('renders bundled icon for supported symbol', async () => {
     const page = await newSpecPage({
       components: [CryptorillTokenIcon],
       html: '<cryptorill-token-icon symbol="BTC"></cryptorill-token-icon>',
     });
 
+    const imageElement = page.root?.shadowRoot?.querySelector('.cr-token-icon__image');
+    expect(imageElement).toBeTruthy();
+    expect(imageElement?.getAttribute('src')).toMatch(/^data:image\/svg\+xml;base64,/);
+  });
+
+  it('renders with unknown symbol and displays initials', async () => {
+    const page = await newSpecPage({
+      components: [CryptorillTokenIcon],
+      html: '<cryptorill-token-icon symbol="XYZ"></cryptorill-token-icon>',
+    });
+
     const initialsElement = page.root?.shadowRoot?.querySelector('.cr-token-icon__initials');
     expect(initialsElement).toBeTruthy();
-    expect(initialsElement?.textContent).toBe('BT');
+    expect(initialsElement?.textContent).toBe('XY');
   });
 
   it('displays custom fallback text', async () => {
     const page = await newSpecPage({
       components: [CryptorillTokenIcon],
-      html: '<cryptorill-token-icon symbol="BTC" fallback="XBT"></cryptorill-token-icon>',
+      html: '<cryptorill-token-icon symbol="XYZ" fallback="XBT"></cryptorill-token-icon>',
     });
 
     const initialsElement = page.root?.shadowRoot?.querySelector('.cr-token-icon__initials');
@@ -145,10 +156,10 @@ describe('cryptorill-token-icon', () => {
   it('converts symbol to uppercase initials', async () => {
     const page = await newSpecPage({
       components: [CryptorillTokenIcon],
-      html: '<cryptorill-token-icon symbol="btc"></cryptorill-token-icon>',
+      html: '<cryptorill-token-icon symbol="zzz"></cryptorill-token-icon>',
     });
 
     const initialsElement = page.root?.shadowRoot?.querySelector('.cr-token-icon__initials');
-    expect(initialsElement?.textContent).toBe('BT');
+    expect(initialsElement?.textContent).toBe('ZZ');
   });
 });

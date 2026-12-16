@@ -70,6 +70,16 @@ describe('cryptorill-price-alert', () => {
     expect(toggleSpy).toHaveBeenCalled();
   });
 
+  it('renders asset icon', async () => {
+    const page = await newSpecPage({
+      components: [CryptorillPriceAlert],
+      html: '<cryptorill-price-alert symbol="ETH"></cryptorill-price-alert>',
+    });
+
+    const icon = page.root?.shadowRoot?.querySelector('.cr-price-alert__asset cryptorill-token-icon');
+    expect(icon).toBeTruthy();
+  });
+
   it('displays condition text correctly', async () => {
     const page = await newSpecPage({
       components: [CryptorillPriceAlert],

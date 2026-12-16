@@ -77,9 +77,19 @@ export class CryptorillBalance {
     }).format(this.fiatValue);
   }
 
+  private get shouldShowTokenIcon(): boolean {
+    const symbol = this.symbol.trim().toUpperCase();
+    if (!symbol) {
+      return false;
+    }
+    const fiatCurrencies = ['USD', 'EUR', 'GBP', 'JPY', 'CNY', 'AUD', 'CAD', 'CHF', 'INR'];
+    return !fiatCurrencies.includes(symbol);
+  }
+
   render() {
     const themeClass = `cr-balance--theme-${this.theme}`;
     const sizeClass = `cr-balance--size-${this.size}`;
+    const showTokenIcon = this.shouldShowTokenIcon;
 
     return (
       <Host>
@@ -87,8 +97,17 @@ export class CryptorillBalance {
           <span class="cr-balance__label">{this.label}</span>
 
           <div class="cr-balance__amount-wrapper">
-            <span class="cr-balance__amount">{this.formattedBalance}</span>
-            {this.showFiat && <span class="cr-balance__fiat">≈ {this.formattedFiat}</span>}
+            {showTokenIcon && (
+              <cryptorill-token-icon
+                symbol={this.symbol}
+                size={this.size === 'large' ? 'lg' : 'md'}
+                theme={this.theme}
+              ></cryptorill-token-icon>
+            )}
+            <div class="cr-balance__amount-info">
+              <span class="cr-balance__amount">{this.formattedBalance}</span>
+              {this.showFiat && <span class="cr-balance__fiat">≈ {this.formattedFiat}</span>}
+            </div>
           </div>
         </div>
       </Host>

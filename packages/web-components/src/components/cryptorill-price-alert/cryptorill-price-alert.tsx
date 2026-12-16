@@ -95,8 +95,13 @@ export class CryptorillPriceAlert {
         <div class={`cryptorill-price-alert ${themeClass} ${activeClass}`}>
           <div class="cr-price-alert__header">
             <div class="cr-price-alert__asset">
-              <span class="cr-price-alert__symbol">{this.symbol.toUpperCase()}</span>
-              <span class="cr-price-alert__current-price">{this.formattedCurrentPrice}</span>
+              {this.symbol && (
+                <cryptorill-token-icon symbol={this.symbol} size="md" theme={this.theme}></cryptorill-token-icon>
+              )}
+              <div class="cr-price-alert__asset-info">
+                <span class="cr-price-alert__symbol">{this.symbol.toUpperCase()}</span>
+                <span class="cr-price-alert__current-price">{this.formattedCurrentPrice}</span>
+              </div>
             </div>
 
             <button

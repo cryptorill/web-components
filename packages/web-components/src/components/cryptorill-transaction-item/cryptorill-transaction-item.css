@@ -149,6 +149,12 @@
   gap: 4px;
 }
 
+.cr-transaction-item__amount-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .cr-transaction-item__amount {
   font-size: 14px;
   font-weight: 600;

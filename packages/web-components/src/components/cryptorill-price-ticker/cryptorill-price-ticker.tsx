@@ -191,15 +191,6 @@ export class CryptorillPriceTicker {
     }
   }
 
-  private getCoinIcon(): string {
-    const upperSymbol = this.symbol.toUpperCase();
-    const metadata = this.coinMetadataService.getMetadata(upperSymbol);
-    if (metadata) {
-      return metadata.icon;
-    }
-    return this.symbol.charAt(0).toUpperCase();
-  }
-
   private getCoinGradient(): string {
     const upperSymbol = this.symbol.toUpperCase();
     const metadata = this.coinMetadataService.getMetadata(upperSymbol);
@@ -237,8 +228,12 @@ export class CryptorillPriceTicker {
 
           {/* Header with coin info */}
           <div class="cr-price-ticker__header">
-            <div class="cr-price-ticker__icon" style={{ background: this.getCoinGradient() }}>
-              <span>{this.getCoinIcon()}</span>
+            <div class="cr-price-ticker__icon">
+              <cryptorill-token-icon
+                symbol={this.symbol}
+                size={this.size === 'small' ? 'sm' : 'lg'}
+                theme={this.theme}
+              ></cryptorill-token-icon>
             </div>
             <div class="cr-price-ticker__info">
               <h3 class="cr-price-ticker__symbol">{this.symbol.toUpperCase()}</h3>

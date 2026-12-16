@@ -32,6 +32,7 @@ This is a composite component that uses:
 
 ### Depends on
 
+- [cryptorill-token-icon](../cryptorill-token-icon)
 - [cryptorill-price](../cryptorill-price)
 - [cryptorill-price-diff](../cryptorill-price-diff)
 - [cryptorill-sparkline](../cryptorill-sparkline)
@@ -39,6 +40,7 @@ This is a composite component that uses:
 ### Graph
 ```mermaid
 graph TD;
+  cryptorill-price-ticker --> cryptorill-token-icon
   cryptorill-price-ticker --> cryptorill-price
   cryptorill-price-ticker --> cryptorill-price-diff
   cryptorill-price-ticker --> cryptorill-sparkline
