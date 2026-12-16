@@ -32,7 +32,7 @@
   --cryptorill-price-ticker-text-muted: var(--cryptorill-price-ticker-text-muted-dark);
 
   --cryptorill-price-ticker-live: #10b981;
-  --cryptorill-price-ticker-live-pulse: rgba(16, 185, 129, 0.5);
+  --cryptorill-price-ticker-live-pulse: rgba(16, 185, 129, 0.7);
 
   --cryptorill-price-ticker-gradient-glow: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.3) 0%, transparent 60%);
 
@@ -194,7 +194,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
+  padding: 6px 8px;
   background: rgba(16, 185, 129, 0.1);
   border-radius: 20px;
   border: 1px solid rgba(16, 185, 129, 0.2);
@@ -206,33 +206,36 @@
   background: var(--cryptorill-price-ticker-live);
   border-radius: 50%;
   position: relative;
+  flex-shrink: 0;
 }
 
-.cr-price-ticker__pulse--active::before {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: var(--cryptorill-price-ticker-live);
-  animation: cr-price-ticker-pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
+.cr-price-ticker__pulse--active::before,
 .cr-price-ticker__pulse--active::after {
   content: '';
   position: absolute;
-  inset: -8px;
+  inset: 0;
   border-radius: 50%;
-  background: var(--cryptorill-price-ticker-live);
-  animation: cr-price-ticker-pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite 0.5s;
+  background: var(--cryptorill-price-ticker-live-pulse);
+  opacity: 0;
+  transform: scale(1);
+  will-change: transform, opacity;
+  animation: cr-price-ticker-pulse-ring 2.4s ease-in-out infinite;
+}
+
+.cr-price-ticker__pulse--active::after {
+  animation-delay: 1.2s;
 }
 
 @keyframes cr-price-ticker-pulse-ring {
   0% {
-    transform: scale(0.8);
-    opacity: 0.8;
+    transform: scale(1);
+    opacity: 1;
+  }
+  35% {
+    opacity: 0.7;
   }
   100% {
-    transform: scale(1);
+    transform: scale(2.5);
     opacity: 0;
   }
 }
@@ -455,7 +458,7 @@
   .cr-price-ticker__pulse--active::before,
   .cr-price-ticker__pulse--active::after {
     animation: none;
-    transform: scale(0.8);
+    opacity: 0;
   }
 
   .cr-price-ticker__skeleton-price,

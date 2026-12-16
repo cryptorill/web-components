@@ -33,6 +33,10 @@ export const config: Config = {
         // read them at https://demo.cryptorill.com/llms.txt and /llms-full.txt.
         { src: 'llms.txt' },
         { src: 'llms-full.txt' },
+        // Favicon assets mirrored from the landing site.
+        { src: 'favicon.ico' },
+        { src: 'icon.png' },
+        { src: 'apple-icon.png' },
       ],
     },
     // React output target -> packages/react-components
