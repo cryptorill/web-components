@@ -1,5 +1,13 @@
 # @cryptorill/angular-components
 
+## 1.2.2
+
+### Patch Changes
+
+- 713cd8d: Correct component proportions and responsive layout: restore form-control styling in the amount input, gas estimator options and transaction list action; prevent trading-pair clipping on narrow screens; fix volume-bar label collisions, market-card price/diff spacing, order-book column alignment and price-alert width; promote portfolio value hierarchy and remove the duplicated allocation value; raise sub-11px text and align bar, radius and type proportions across the component set.
+- Updated dependencies [713cd8d]
+  - @cryptorill/web-components@1.2.2
+
 ## 1.2.1
 
 ### Patch Changes
