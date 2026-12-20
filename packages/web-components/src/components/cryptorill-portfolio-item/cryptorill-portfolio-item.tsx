@@ -119,7 +119,7 @@ export class CryptorillPortfolioItem {
 
             <div class="cr-portfolio-item__detail-row">
               <span class="cr-portfolio-item__label">Price</span>
-              <cryptorill-price value={this.price} currency="$" size="small" theme={this.theme}></cryptorill-price>
+              <span class="cr-portfolio-item__price">{this.price.toLocaleString('en-US', { style: 'currency', currency: 'USD' })}</span>
             </div>
 
             {this.size === 'full' && (
@@ -131,7 +131,7 @@ export class CryptorillPortfolioItem {
 
                 <div class="cr-portfolio-item__allocation">
                   <span class="cr-portfolio-item__label">Allocation</span>
-                  <cryptorill-percentage-bar value={this.allocation} label={`${this.allocation.toFixed(1)}%`} show-value="true" theme={this.theme}></cryptorill-percentage-bar>
+                  <cryptorill-percentage-bar value={this.allocation} show-value="true" theme={this.theme}></cryptorill-percentage-bar>
                 </div>
               </Fragment>
             )}

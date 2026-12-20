@@ -37,7 +37,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: 10px;
+  border-radius: 999px;
   font-family: var(--cryptorill-price-diff-font-mono);
   font-weight: 600;
   width: fit-content;
@@ -74,20 +74,20 @@
 
 /* Size variants */
 .cr-price-diff--small {
-  padding: 4px 8px;
+  padding: 5px 10px;
   font-size: 12px;
 }
 
 .cr-price-diff--small .cr-price-diff__arrow {
-  font-size: 8px;
-}
-
-.cr-price-diff--small .cr-price-diff__label {
   font-size: 10px;
 }
 
+.cr-price-diff--small .cr-price-diff__label {
+  font-size: 11px;
+}
+
 .cr-price-diff--medium {
-  padding: 6px 10px;
+  padding: 6px 12px;
   font-size: 14px;
 }
 

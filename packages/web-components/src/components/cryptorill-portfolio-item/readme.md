@@ -39,7 +39,6 @@ Composite Structure:
 
 - [cryptorill-token-icon](../cryptorill-token-icon)
 - [cryptorill-price-diff](../cryptorill-price-diff)
-- [cryptorill-price](../cryptorill-price)
 - [cryptorill-percentage-bar](../cryptorill-percentage-bar)
 - [cryptorill-sparkline](../cryptorill-sparkline)
 
@@ -48,7 +47,6 @@ Composite Structure:
 graph TD;
   cryptorill-portfolio-item --> cryptorill-token-icon
   cryptorill-portfolio-item --> cryptorill-price-diff
-  cryptorill-portfolio-item --> cryptorill-price
   cryptorill-portfolio-item --> cryptorill-percentage-bar
   cryptorill-portfolio-item --> cryptorill-sparkline
   style cryptorill-portfolio-item fill:#f9f,stroke:#333,stroke-width:4px

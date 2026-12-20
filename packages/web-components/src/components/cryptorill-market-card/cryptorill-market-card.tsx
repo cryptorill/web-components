@@ -180,7 +180,7 @@ export class CryptorillMarketCard {
             <cryptorill-price-diff
               value={this.computedChange24h}
               showLabel={true}
-              size={this.size === 'lg' ? 'large' : this.size === 'sm' ? 'small' : 'medium'}
+              size={this.size === 'lg' ? 'medium' : 'small'}
               theme={this.theme}
             />
           </div>

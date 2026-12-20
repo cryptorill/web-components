@@ -25,7 +25,6 @@ Displays a cryptocurrency price with currency symbol and flash animation on pric
 ### Used by
 
  - [cryptorill-market-card](../cryptorill-market-card)
- - [cryptorill-portfolio-item](../cryptorill-portfolio-item)
  - [cryptorill-price-ticker](../cryptorill-price-ticker)
  - [cryptorill-trading-pair](../cryptorill-trading-pair)
 
@@ -33,7 +32,6 @@ Displays a cryptocurrency price with currency symbol and flash animation on pric
 ```mermaid
 graph TD;
   cryptorill-market-card --> cryptorill-price
-  cryptorill-portfolio-item --> cryptorill-price
   cryptorill-price-ticker --> cryptorill-price
   cryptorill-trading-pair --> cryptorill-price
   style cryptorill-price fill:#f9f,stroke:#333,stroke-width:4px

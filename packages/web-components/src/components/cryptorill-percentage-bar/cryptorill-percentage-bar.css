@@ -55,19 +55,24 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .cr-percentage-bar__label {
   font-size: 13px;
   font-weight: 500;
   color: var(--cryptorill-percentage-bar-text-secondary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cr-percentage-bar__value {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--cryptorill-percentage-bar-text-primary);
+  flex-shrink: 0;
 }
 
 .cr-percentage-bar__track {

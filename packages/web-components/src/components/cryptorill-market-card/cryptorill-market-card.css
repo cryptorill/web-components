@@ -138,6 +138,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 16px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--cryptorill-market-card-border);
@@ -178,15 +180,13 @@
 }
 
 .cr-market-card__metric-label {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--cryptorill-market-card-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .cr-market-card__metric-value {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--cryptorill-market-card-text-primary);
   font-family: var(--cryptorill-market-card-font-mono);
@@ -216,7 +216,7 @@
 }
 
 .cr-market-card--sm .cr-market-card__symbol {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .cr-market-card--sm .cr-market-card__metrics {
@@ -228,7 +228,7 @@
 }
 
 .cr-market-card--sm .cr-market-card__metric-value {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .cr-market-card--sm .cr-market-card__charts {

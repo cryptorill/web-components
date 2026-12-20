@@ -63,7 +63,7 @@
 }
 
 .cr-amount-input__balance {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cryptorill-amount-input-text-muted);
   font-weight: 400;
 }
@@ -95,6 +95,7 @@
 /* Input field */
 .cr-amount-input__field {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   padding: 10px 12px;

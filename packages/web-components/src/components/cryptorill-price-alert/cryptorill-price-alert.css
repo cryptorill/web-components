@@ -52,6 +52,7 @@
   border: 1px solid var(--cryptorill-price-alert-border);
   border-radius: 12px;
   padding: 16px;
+  max-width: 460px;
   transition: border-color var(--cryptorill-price-alert-transition-fast);
 }
 
@@ -190,7 +191,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cryptorill-price-alert-text-muted);
 }
 
@@ -213,7 +214,7 @@
 }
 
 .cr-price-alert__status-text {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--cryptorill-price-alert-text-muted);
   line-height: 1.5;
 }

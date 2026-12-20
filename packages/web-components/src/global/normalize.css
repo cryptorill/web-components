@@ -26,8 +26,10 @@
    Form Elements Normalization
    ================================================================= */
 
-/* Remove default browser styling from buttons */
-:host button {
+/* Remove default browser styling from buttons.
+   Element selectors keep reset specificity at (0,0,1) so component
+   classes such as .cr-gas-estimator__option always win. */
+button {
   appearance: none;
   -webkit-appearance: none;
   background: transparent;
@@ -41,14 +43,14 @@
 }
 
 /* Firefox: Remove inner focus border */
-:host button::-moz-focus-inner {
+button::-moz-focus-inner {
   border: 0;
   padding: 0;
 }
 
 /* Remove default browser styling from inputs */
-:host input,
-:host textarea {
+input,
+textarea {
   appearance: none;
   -webkit-appearance: none;
   background: transparent;
@@ -61,30 +63,30 @@
 }
 
 /* Remove clear button from search inputs in IE/Edge */
-:host input::-ms-clear,
-:host input::-ms-reveal {
+input::-ms-clear,
+input::-ms-reveal {
   display: none;
   width: 0;
   height: 0;
 }
 
 /* Remove number input spinners in Webkit */
-:host input[type='number']::-webkit-inner-spin-button,
-:host input[type='number']::-webkit-outer-spin-button {
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
 /* Firefox: Remove number input spinners */
-:host input[type='number'] {
+input[type='number'] {
   -moz-appearance: textfield;
 }
 
 /* Remove search input decoration in Webkit/Safari */
-:host input[type='search']::-webkit-search-decoration,
-:host input[type='search']::-webkit-search-cancel-button,
-:host input[type='search']::-webkit-search-results-button,
-:host input[type='search']::-webkit-search-results-decoration {
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
   -webkit-appearance: none;
 }
 
@@ -116,9 +118,9 @@
 /* Text fields always match :focus-visible, even on mouse click, so the
    focus ring above would render as a border whenever the field is clicked.
    Suppress it here and let each component style its own focus state. */
-:host input:focus-visible,
-:host textarea:focus-visible,
-:host select:focus-visible {
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
   outline: none;
 }
 

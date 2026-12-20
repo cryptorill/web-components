@@ -83,7 +83,7 @@
 }
 
 .cr-gas-estimator__gas-limit {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cryptorill-gas-estimator-text-muted);
 }
 
@@ -131,7 +131,7 @@
 }
 
 .cr-gas-estimator__option-time {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cryptorill-gas-estimator-text-muted);
 }
 
@@ -149,7 +149,7 @@
 }
 
 .cr-gas-estimator__gwei {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cryptorill-gas-estimator-text-muted);
 }
 

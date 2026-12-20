@@ -91,7 +91,7 @@
   grid-template-columns: 1fr 1fr 1fr;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
+  padding: 6px 16px;
   background: var(--cryptorill-order-row-bg-primary);
   border-bottom: 1px solid var(--cryptorill-order-row-border);
   transition: background var(--cryptorill-order-row-transition-fast);
@@ -146,12 +146,13 @@
 .cr-order-row__amount {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   color: var(--cryptorill-order-row-text-primary);
 }
 
 .cr-order-row__amount-symbol {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--cryptorill-order-row-text-muted);
   text-transform: uppercase;
 }

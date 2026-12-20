@@ -241,7 +241,7 @@
 }
 
 .cr-price-ticker__live-text {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--cryptorill-price-ticker-live);
   letter-spacing: 0.08em;
@@ -278,18 +278,16 @@
 }
 
 .cr-price-ticker__update-label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cryptorill-price-ticker-text-muted);
   font-weight: 500;
   letter-spacing: 0.02em;
 }
 
 .cr-price-ticker__exchange-label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cryptorill-price-ticker-text-secondary);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 /* Skeleton Loading State */

@@ -126,7 +126,7 @@
 }
 
 .cr-order-book__grouping {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--cryptorill-order-book-text-muted);
   padding: 4px 8px;
@@ -145,11 +145,9 @@
 }
 
 .cr-order-book__header-cell {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--cryptorill-order-book-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .cr-order-book__header-cell--price {
@@ -204,22 +202,20 @@
 }
 
 .cr-order-book__spread-label {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--cryptorill-order-book-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .cr-order-book__spread-value {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--cryptorill-order-book-spread);
   font-family: var(--cryptorill-order-book-font-mono);
 }
 
 .cr-order-book__spread-percent {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--cryptorill-order-book-text-muted);
   font-family: var(--cryptorill-order-book-font-mono);

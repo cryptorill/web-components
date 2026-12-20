@@ -106,7 +106,7 @@
 }
 
 .cr-network-status__indicator-icon {
-  font-size: 10px;
+  font-size: 12px;
   animation: pulse 2s infinite;
 }
 
@@ -126,8 +126,7 @@
 }
 
 .cr-network-status__indicator-label {
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-weight: 600;
 }
 
 /* Metrics */
@@ -146,14 +145,12 @@
 }
 
 .cr-network-status__metric-label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cryptorill-network-status-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .cr-network-status__metric-value {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--cryptorill-network-status-text);
 }
