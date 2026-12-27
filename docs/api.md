@@ -1,6 +1,8 @@
 # CryptoRill API
 
 CryptoRill exposes a public crypto market-data API at `https://api.cryptorill.com`.
+See [`market-data.md`](market-data.md) for data sources, price calculation
+methodology, coverage, and limitations.
 
 ## Authentication
 
@@ -39,6 +41,16 @@ curl "https://api.cryptorill.com/v1/price?pair=btcusdt"
 }
 ```
 
+## Data sources and limitations
+
+- Sources: spot-market WebSocket feeds from Binance, OKX, and Bitget.
+- Current price: volume-weighted average across healthy connected sources, with
+  a simple-average fallback when volume data is unavailable.
+- Coverage: configured USDT pairs only. See
+  [`market-data.md`](market-data.md) for details.
+- Read-only informational data; no MiCA certification or authorization is
+  claimed, and no independent latency or uptime benchmark is published.
+
 ## Limits and licensing
 
 - No per-request quota is applied.
@@ -48,3 +60,7 @@ curl "https://api.cryptorill.com/v1/price?pair=btcusdt"
   a commercial license; contact `dev@cryptorill.com`.
 - No account, API key, credit card, or sales call is required to use the free
   tier.
+- The API implementation is hosted and proprietary. The UI component packages are
+  source-available under a dual license (free below $1M annual gross revenue,
+  commercial license at or above $1M); this is not an OSI-approved open-source
+  license.

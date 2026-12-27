@@ -35,6 +35,10 @@ and companies with annual gross revenue under $1M USD.
 - `GET /api-docs/openapi.json` - OpenAPI specification.
 
 See [`docs/api.md`](docs/api.md) for authentication, CORS, limits, and examples.
+See [`docs/market-data.md`](docs/market-data.md) for the market-data sources
+(Binance, OKX, Bitget WebSocket feeds), VWAP calculation methodology, coverage,
+and limitations. The API is informational only; no regulatory certification is
+claimed.
 
 ## Installation
 

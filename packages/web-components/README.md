@@ -336,4 +336,4 @@ This project uses a **dual license**:
 - Free for individuals, non-profits, and commercial entities with annual gross revenue **below $1,000,000 USD**.
 - Commercial entities at or above **$1,000,000 USD** annual gross revenue must obtain a paid commercial license.
 
-See [`LICENSE`](https://github.com/cryptorill/web-components/blob/main/packages/web-components/LICENSE) for the complete terms. For commercial licensing, contact **dev@cryptorill.com**.
+Because the free grant excludes entities at or above the revenue threshold, this is a source-available license, not an OSI-approved open-source license. See [`LICENSE`](https://github.com/cryptorill/web-components/blob/main/packages/web-components/LICENSE) for the complete terms. For commercial licensing, contact **dev@cryptorill.com**.
