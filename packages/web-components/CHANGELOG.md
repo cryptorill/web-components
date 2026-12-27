@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.3
+
+### Patch Changes
+
+- 9fbc3bc: Fix the npm version badge in the `@cryptorill/web-components` README by URL-encoding the scoped package name.
+
 ## 1.2.2
 
 ### Patch Changes

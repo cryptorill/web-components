@@ -1,5 +1,13 @@
 # @cryptorill/vue-components
 
+## 1.2.3
+
+### Patch Changes
+
+- 9fbc3bc: Fix the npm version badge in the `@cryptorill/web-components` README by URL-encoding the scoped package name.
+- Updated dependencies [9fbc3bc]
+  - @cryptorill/web-components@1.2.3
+
 ## 1.2.2
 
 ### Patch Changes
