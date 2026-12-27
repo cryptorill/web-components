@@ -1,7 +1,7 @@
 # @cryptorill/web-components
 
 [![CI](https://github.com/cryptorill/web-components/actions/workflows/ci.yml/badge.svg)](https://github.com/cryptorill/web-components/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/@cryptorill/web-components.svg)](https://www.npmjs.com/package/@cryptorill/web-components)
+[![npm version](https://img.shields.io/npm/v/@cryptorill%2Fweb-components.svg)](https://www.npmjs.com/package/@cryptorill/web-components)
 [![license](https://img.shields.io/badge/license-see%20LICENSE-blue.svg)](https://github.com/cryptorill/web-components/blob/main/LICENSE)
 
 Framework-agnostic Web Components for cryptocurrency prices, markets, portfolios, and transactions. Built with [Stencil](https://stenciljs.com), the package ships standards-based custom elements that work in plain HTML, React, Vue, Angular, Svelte, or any other framework.
