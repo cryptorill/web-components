@@ -1,5 +1,13 @@
 # @cryptorill/vue-components
 
+## 1.2.4
+
+### Patch Changes
+
+- b9e6856: Republish the packages so the npmjs package pages display their READMEs again. The 1.2.3 publish omitted the README metadata on npmjs even though it was present in the published tarballs.
+- Updated dependencies [b9e6856]
+  - @cryptorill/web-components@1.2.4
+
 ## 1.2.3
 
 ### Patch Changes
