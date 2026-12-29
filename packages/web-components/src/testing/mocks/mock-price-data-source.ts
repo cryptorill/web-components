@@ -17,6 +17,14 @@ export class MockPriceDataSource implements IPriceDataSource {
   /** Historical price data storage */
   historicalData: Map<string, HistoricalPriceData> = new Map();
 
+  /** Recorded subscriptions, for assertions on cleanup behavior */
+  subscriptions: Array<{ symbol: string; consumerId: string }> = [];
+
+  /** Recorded unsubscriptions, for assertions on cleanup behavior */
+  unsubscriptions: Array<{ symbol: string; consumerId: string }> = [];
+
+  private consumerCounter: number = 0;
+
   /**
    * Set a price for a symbol
    * @param symbol - Cryptocurrency symbol
@@ -68,6 +76,8 @@ export class MockPriceDataSource implements IPriceDataSource {
   clear(): void {
     this.prices.clear();
     this.historicalData.clear();
+    this.subscriptions = [];
+    this.unsubscriptions = [];
   }
 
   /**
@@ -147,7 +157,8 @@ export class MockPriceDataSource implements IPriceDataSource {
    * @returns Consumer ID
    */
   subscribe?(symbol: string, _: number, callback: (price: CryptoPrice) => void, errorCallback?: (error: Error) => void): string {
-    const consumerId = `mock_consumer_${Date.now()}`;
+    const consumerId = `mock_consumer_${++this.consumerCounter}`;
+    this.subscriptions.push({ symbol, consumerId });
 
     // Handle error case first
     if (this.shouldFail) {
@@ -186,8 +197,8 @@ export class MockPriceDataSource implements IPriceDataSource {
    * @param symbol - Cryptocurrency symbol
    * @param consumerId - Consumer ID returned from subscribe
    */
-  unsubscribe?(_: string, __: string): void {
-    // No-op for mock
+  unsubscribe?(symbol: string, consumerId: string): void {
+    this.unsubscriptions.push({ symbol, consumerId });
   }
 
   /**

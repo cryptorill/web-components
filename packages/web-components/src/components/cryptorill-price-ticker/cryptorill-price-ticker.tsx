@@ -27,6 +27,7 @@ export class CryptorillPriceTicker {
   private coinMetadataService!: ICoinMetadataService;
   private logger!: ILogger;
   private consumerId: string | null = null;
+  private subscribedSymbol: string | null = null;
 
   /**
    * Crypto symbol to display (e.g., "BTC", "ETH", "SOL")
@@ -89,6 +90,8 @@ export class CryptorillPriceTicker {
   @Watch('symbol')
   handleSymbolChange(): void {
     this.unsubscribeFromPriceUpdates();
+    this.price = null;
+    this.error = null;
     this.subscribeToPriceUpdates();
   }
 
@@ -118,11 +121,13 @@ export class CryptorillPriceTicker {
       // Set loading state before subscribing
       this.loading = !this.price;
       this.error = null;
+      this.subscribedSymbol = symbolWithPair;
       this.logger.debug('CryptorillPriceTicker: Fetching price', { symbol: symbolWithPair });
       this.consumerId = this.dataSource.subscribe(
         symbolWithPair,
         this.interval,
         price => {
+          if (this.subscribedSymbol !== symbolWithPair) return;
           this.price = price;
           this.loading = false;
           this.error = null;
@@ -131,6 +136,7 @@ export class CryptorillPriceTicker {
           forceUpdate(this);
         },
         error => {
+          if (this.subscribedSymbol !== symbolWithPair) return;
           // Handle error in subscription - preserve specific error messages
           this.loading = false;
           const errorMessage = error instanceof Error ? error.message : 'Unknown error';
@@ -152,13 +158,13 @@ export class CryptorillPriceTicker {
 
   private unsubscribeFromPriceUpdates(): void {
     if (this.consumerId) {
-      const symbolWithPair = this.symbol.trim().toLowerCase() + 'usdt';
-      if (typeof this.dataSource.unsubscribe === 'function') {
-        this.dataSource.unsubscribe(symbolWithPair, this.consumerId);
+      if (this.subscribedSymbol && typeof this.dataSource.unsubscribe === 'function') {
+        this.dataSource.unsubscribe(this.subscribedSymbol, this.consumerId);
       }
       this.logger.debug('CryptorillPriceTicker: stopping polling', { consumerId: this.consumerId });
       this.consumerId = null;
     }
+    this.subscribedSymbol = null;
   }
 
   private async fetchData(): Promise<void> {

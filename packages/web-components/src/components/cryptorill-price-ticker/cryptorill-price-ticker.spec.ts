@@ -325,6 +325,32 @@ describe('cryptorill-price-ticker', () => {
     expect(mockLogger.hasMessage('error', 'Error fetching price')).toBe(true);
   });
 
+  it('unsubscribes from the previous symbol when symbol changes', async () => {
+    mockDataSource.setPrice('ethusdt', {
+      id: 'ethereum',
+      name: 'Ethereum',
+      symbol: 'ETH',
+      price: '3200.50',
+    });
+
+    const page = await newSpecPage({
+      components: [CryptorillPriceTicker],
+      html: '<cryptorill-price-ticker symbol="BTC"></cryptorill-price-ticker>',
+    });
+    await flushPromises();
+
+    const firstConsumerId = mockDataSource.subscriptions[0]?.consumerId;
+    expect(firstConsumerId).toBeTruthy();
+
+    page.root!.symbol = 'ETH';
+    await page.waitForChanges();
+    await flushPromises();
+
+    expect(mockDataSource.unsubscriptions).toContainEqual({ symbol: 'btcusdt', consumerId: firstConsumerId });
+    expect(mockDataSource.subscriptions.map(entry => entry.symbol)).toEqual(['btcusdt', 'ethusdt']);
+    expect(page.root?.shadowRoot?.querySelector('.cr-price-ticker__symbol')?.textContent).toBe('ETH');
+  });
+
   it('cleans up polling on disconnect', async () => {
     const page = await newSpecPage({
       components: [CryptorillPriceTicker],
