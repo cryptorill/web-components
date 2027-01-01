@@ -82,6 +82,13 @@ export class CryptorillPriceTicker {
     this.subscribeToPriceUpdates();
   }
 
+  connectedCallback(): void {
+    // Re-subscribe when a previously disconnected component is reattached
+    if (this.dataSource && !this.consumerId) {
+      this.subscribeToPriceUpdates();
+    }
+  }
+
   disconnectedCallback(): void {
     this.logger.debug('CryptorillPriceTicker: Component disconnected, unsubscribing');
     this.unsubscribeFromPriceUpdates();

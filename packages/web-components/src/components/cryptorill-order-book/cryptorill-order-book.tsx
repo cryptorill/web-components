@@ -142,6 +142,26 @@ export class CryptorillOrderBook {
     return (total / this.calculatedMaxDepth) * 100;
   }
 
+  private get bestAsk(): Order | undefined {
+    if (this.groupedAsks.length === 0) return undefined;
+    return this.groupedAsks.reduce((lowest, order) => (order.price < lowest.price ? order : lowest));
+  }
+
+  private get bestBid(): Order | undefined {
+    if (this.groupedBids.length === 0) return undefined;
+    return this.groupedBids.reduce((highest, order) => (order.price > highest.price ? order : highest));
+  }
+
+  private get spread(): number {
+    if (!this.bestAsk || !this.bestBid) return 0;
+    return Math.abs(this.bestAsk.price - this.bestBid.price);
+  }
+
+  private get spreadPercent(): number {
+    if (!this.bestAsk || this.bestAsk.price === 0) return 0;
+    return (this.spread / this.bestAsk.price) * 100;
+  }
+
   private handleRowHover(index: number | null) {
     this.hoveredRow = index;
   }
@@ -194,11 +214,9 @@ export class CryptorillOrderBook {
             <div class="cr-order-book__spread">
               <span class="cr-order-book__spread-label">Spread</span>
               <span class="cr-order-book__spread-value">
-                {Math.abs(this.groupedAsks[0].price - this.groupedBids[0].price).toFixed(2)} {this.currency}
+                {this.spread.toFixed(2)} {this.currency}
               </span>
-              <span class="cr-order-book__spread-percent">
-                ({((Math.abs(this.groupedAsks[0].price - this.groupedBids[0].price) / this.groupedAsks[0].price) * 100).toFixed(3)}%)
-              </span>
+              <span class="cr-order-book__spread-percent">({this.spreadPercent.toFixed(3)}%)</span>
             </div>
           )}
 

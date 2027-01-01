@@ -83,6 +83,7 @@ export class CryptorillPriceAlert {
   }
 
   private get remainingPercent(): number {
+    if (this.currentPrice <= 0 || this.targetPrice <= 0) return 0;
     return Math.abs(((this.targetPrice - this.currentPrice) / this.currentPrice) * 100);
   }
 

@@ -195,8 +195,7 @@ export class CachedPriceDataSource implements IPriceDataSource {
           callback(price);
         })
         .catch(() => {
-          // If loading fails, try to fetch again
-          this.fetchInitialPrice(normalizedSymbol, config!, callback);
+          // The fetch that owns loadingPromise notifies all consumers' error callbacks
         });
     } else {
       // No cache and not loading - fetch initial price
@@ -245,16 +244,12 @@ export class CachedPriceDataSource implements IPriceDataSource {
     try {
       const price = await this.wrappedDataSource.fetchPrice(normalizedSymbol);
       this.setCacheEntry(normalizedSymbol, price);
-
-      // Notify all consumers
-      const config = this.symbolPairCache.get(normalizedSymbol);
-      if (config) {
-        for (const consumer of config.consumers.values()) {
-          consumer.callback(price);
-        }
-      }
     } catch (error) {
       this.logger.error('CachedPriceDataSource: Error refreshing price', error instanceof Error ? error : undefined);
+      const config = this.symbolPairCache.get(normalizedSymbol);
+      if (config) {
+        this.notifyError(config, error);
+      }
     }
   }
 
@@ -410,6 +405,13 @@ export class CachedPriceDataSource implements IPriceDataSource {
     }
   }
 
+  private notifyError(config: SymbolPairConfig, error: unknown): void {
+    const err = error instanceof Error ? error : new Error(String(error));
+    for (const consumer of config.consumers.values()) {
+      consumer.errorCallback?.(err);
+    }
+  }
+
   private isCacheValid(cacheEntry: PriceCacheEntry): boolean {
     const config = this.symbolPairCache.get(cacheEntry.price.symbol);
     if (!config || config.consumers.size === 0) {
@@ -427,11 +429,14 @@ export class CachedPriceDataSource implements IPriceDataSource {
 
   private updateRefreshInterval(symbol: string, config: SymbolPairConfig): void {
     // Find the lowest interval among all consumers
-    let lowestInterval = this.defaultInterval;
+    let lowestInterval = Infinity;
     for (const consumer of config.consumers.values()) {
       if (consumer.interval < lowestInterval) {
         lowestInterval = consumer.interval;
       }
+    }
+    if (!Number.isFinite(lowestInterval)) {
+      lowestInterval = this.defaultInterval;
     }
 
     // If interval changed, restart the refresh timer
@@ -516,6 +521,7 @@ export class CachedPriceDataSource implements IPriceDataSource {
       config.isLoading = false;
       config.loadingPromise = null;
       this.logger.error('CachedPriceDataSource: Error fetching initial price', error instanceof Error ? error : undefined);
+      this.notifyError(config, error);
     }
   }
 
@@ -538,6 +544,7 @@ export class CachedPriceDataSource implements IPriceDataSource {
       config.isLoading = false;
       config.loadingPromise = null;
       this.logger.error('CachedPriceDataSource: Error retrying fetch initial price', error instanceof Error ? error : undefined);
+      this.notifyError(config, error);
     }
   }
 }

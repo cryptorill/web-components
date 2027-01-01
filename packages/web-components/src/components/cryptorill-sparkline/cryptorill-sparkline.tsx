@@ -3,6 +3,7 @@ import { container } from '../../core/di/container';
 import { PRICE_DATA_SOURCE_TOKEN, LOGGER_TOKEN } from '../../core/di/tokens';
 import { IPriceDataSource, HistoricalPriceData, HistoricalPriceQuery } from '../../core/interfaces/data-source.interface';
 import { ILogger } from '../../core/interfaces/logger.interface';
+import { initializeCoreModule, isCoreModuleInitialized } from '../../core/core.module';
 
 /**
  * Parses data prop which can be either an array or a JSON string
@@ -112,8 +113,15 @@ export class CryptorillSparkline {
   private logger: ILogger | null = null;
   private isLoading: boolean = true;
 
+  private ensureCoreModuleInitialized(): void {
+    if (!isCoreModuleInitialized()) {
+      initializeCoreModule();
+    }
+  }
+
   private getDataSource(): IPriceDataSource {
     if (!this.dataSource) {
+      this.ensureCoreModuleInitialized();
       this.dataSource = container.resolve<IPriceDataSource>(PRICE_DATA_SOURCE_TOKEN);
     }
     return this.dataSource;
@@ -121,12 +129,14 @@ export class CryptorillSparkline {
 
   private getLogger(): ILogger {
     if (!this.logger) {
+      this.ensureCoreModuleInitialized();
       this.logger = container.resolve<ILogger>(LOGGER_TOKEN);
     }
     return this.logger;
   }
 
   componentWillLoad(): void {
+    this.ensureCoreModuleInitialized();
     // If data prop is provided, use it instead of fetching from datasource
     const parsedData = parseDataProp(this.data);
     if (parsedData && parsedData.length > 0) {
